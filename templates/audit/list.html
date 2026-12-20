@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load ui_extras %}
+{% block title %}Audit trail{% endblock %}
+
+{% block content %}
+<div class="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+  <div>
+    <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-600">Security</p>
+    <h1 class="mt-2 font-display text-4xl text-ink-900">Audit trail</h1>
+    <p class="mt-1.5 max-w-2xl text-sm leading-6 text-slate-500">A tamper-evident log of every significant action in the system, including sign-ins, record changes and transcript issuance.</p>
+  </div>
+  <a href="{% url 'reports:export' 'audit' %}" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 shadow-sm transition hover:border-slate-300 hover:text-ink-900">
+    <svg class="h-4 w-4"><use href="#i-download"/></svg> Export log
+  </a>
+</div>
+
+<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+    <div class="flex items-center justify-between"><span class="grid h-10 w-10 place-items-center rounded-xl bg-slate-50 text-slate-500"><svg class="h-5 w-5"><use href="#i-list"/></svg></span><span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Total</span></div>
+    <p class="mt-4 font-display text-3xl text-ink-900">{{ stats.total }}</p>
+    <p class="text-xs text-slate-400">Recorded events</p>
+  </div>
+  <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+    <div class="flex items-center justify-between"><span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-brand-600"><svg class="h-5 w-5"><use href="#i-clock"/></svg></span><span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Today</span></div>
+    <p class="mt-4 font-display text-3xl text-ink-900">{{ stats.today }}</p>
+    <p class="text-xs text-slate-400">Events since midnight</p>
+  </div>
+  <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+    <div class="flex items-center justify-between"><span class="grid h-10 w-10 place-items-center rounded-xl bg-rose-50 text-rose-600"><svg class="h-5 w-5"><use href="#i-warning"/></svg></span><span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Failed logins</span></div>
+    <p class="mt-4 font-display text-3xl text-ink-900">{{ stats.failed_logins }}</p>
+    <p class="text-xs text-slate-400">Across all accounts</p>
+  </div>
+  <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+    <div class="flex items-center justify-between"><span class="grid h-10 w-10 place-items-center rounded-xl bg-amber-50 text-amber-600"><svg class="h-5 w-5"><use href="#i-document"/></svg></span><span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Transcripts</span></div>
+    <p class="mt-4 font-display text-3xl text-ink-900">{{ stats.transcripts }}</p>
+    <p class="text-xs text-slate-400">Transcript-related events</p>
+  </div>
+</div>
+
+<form id="audit-filters" method="get" action="{% url 'audit:list' %}" class="mt-5 rounded-2xl border border-slate-200/80 bg-white p-3 shadow-card">
+  <div class="flex flex-col gap-2.5 lg:flex-row lg:items-center">
+    <div class="relative flex-1">
+      <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"><use href="#i-search"/></svg>
+      <input type="search" name="q" value="{{ q }}" placeholder="Search description, entity or actor…"
+             class="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-10 pr-4 text-sm text-slate-800 transition placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-500/10">
+    </div>
+    <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:flex">
+      <select name="action" class="h-11 rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-600 focus:border-brand-500 focus:outline-none">
+        <option value="">All actions</option>
+        {% for value, label in action_choices %}<option value="{{ value }}" {% if action == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+      <select name="user" class="h-11 rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-600 focus:border-brand-500 focus:outline-none">
+        <option value="">All users</option>
+        {% for item in users %}<option value="{{ item.pk }}" {% if actor == item.pk|stringformat:"s" %}selected{% endif %}>{{ item.get_full_name|default:item.email }}</option>{% endfor %}
+      </select>
+      <select name="window" class="h-11 rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-600 focus:border-brand-500 focus:outline-none">
+        <option value="">All time</option>
+        <option value="today" {% if window == 'today' %}selected{% endif %}>Today</option>
+        <option value="week" {% if window == 'week' %}selected{% endif %}>Last 7 days</option>
+        <option value="month" {% if window == 'month' %}selected{% endif %}>Last 30 days</option>
+      </select>
+      <button type="submit" class="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl bg-ink-900 px-4 text-xs font-semibold text-white transition hover:bg-ink-800">
+        <svg class="h-3.5 w-3.5"><use href="#i-filter"/></svg> Apply
+      </button>
+    </div>
+  </div>
+</form>
+
+<div class="mt-5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
+  {% if rows %}
+    <div class="overflow-x-auto">
+      <table class="table-shell">
+        <thead><tr><th>Timestamp</th><th>Actor</th><th>Action</th><th>Entity</th><th>Description</th><th>IP</th></tr></thead>
+        <tbody>
+          {% for entry in rows %}
+            <tr>
+              <td><span class="font-mono text-[11px] text-slate-500">{{ entry.timestamp|date:"d M Y" }}<br>{{ entry.timestamp|date:"H:i:s" }}</span></td>
+              <td>
+                <div class="flex items-center gap-2">
+                  <span class="grid h-7 w-7 place-items-center rounded-lg bg-slate-100 text-[9px] font-bold text-slate-500">{{ entry.user|initials|default:"SY" }}</span>
+                  <div class="min-w-0">
+                    <p class="truncate text-xs font-semibold text-ink-900">{{ entry.user.get_full_name|default:"System" }}</p>
+                    <p class="truncate text-[10px] text-slate-400">{{ entry.user.email|default:"automated" }}</p>
+                  </div>
+                </div>
+              </td>
+              <td><span class="inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold {% if 'failed' in entry.action %}bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-200{% elif 'login' in entry.action %}bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-200{% elif 'transcript' in entry.action %}bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200{% else %}bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-200{% endif %}">{{ entry.get_action_display }}</span></td>
+              <td><span class="text-[11px] text-slate-500">{{ entry.entity_type }}{% if entry.entity_id %} #{{ entry.entity_id }}{% endif %}</span></td>
+              <td><span class="block max-w-[320px] truncate text-xs text-slate-600">{{ entry.description|default:"—" }}</span></td>
+              <td><span class="font-mono text-[10px] text-slate-400">{{ entry.ip_address|default:"—" }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include "partials/pagination.html" %}
+  {% else %}
+    <div class="p-5">
+      {% include "partials/empty_state.html" with icon="shield" title="No audit events" description="Activity will appear here as users sign in and records change." %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

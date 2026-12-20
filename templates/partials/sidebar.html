@@ -1,0 +1,164 @@
+{% load ui_extras %}
+<aside id="app-sidebar"
+       class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col overflow-hidden bg-ink-950 transition-transform duration-300 ease-out lg:translate-x-0">
+  <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink-900 via-ink-950 to-[#04070e]"></div>
+  <div class="pointer-events-none absolute -right-24 top-24 h-64 w-64 rounded-full bg-brand-600/10 blur-3xl"></div>
+
+  <div class="relative flex h-full flex-col">
+    <!-- Brand -->
+    <div class="flex items-center gap-3 px-6 pb-6 pt-6">
+      <div class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 shadow-lg shadow-gold-500/20">
+        <svg viewBox="0 0 24 24" class="h-6 w-6 text-ink-950" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m2 8.5 10-4.5 10 4.5-10 4.5-10-4.5Z"/>
+          <path d="M6 10.6V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.4"/>
+          <path d="M22 8.5V15"/>
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <p class="font-display text-2xl leading-none text-white">Registra</p>
+        <p class="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-400/80">Transcript Suite</p>
+      </div>
+      <button type="button" data-sidebar-toggle class="ml-auto rounded-lg p-2 text-slate-400 hover:bg-white/5 hover:text-white lg:hidden" aria-label="Close menu">
+        <svg class="h-5 w-5"><use href="#i-x"/></svg>
+      </button>
+    </div>
+
+    <!-- Institution -->
+    <div class="mx-4 mb-5 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-3.5 py-3">
+      <div class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-xs font-bold text-gold-300">
+        {% if institution.logo %}
+          <img src="{{ institution.logo.url }}" alt="" class="h-9 w-9 rounded-xl object-cover">
+        {% else %}
+          {{ institution.name|default:"RI"|slice:":2"|upper }}
+        {% endif %}
+      </div>
+      <div class="min-w-0">
+        <p class="truncate text-[13px] font-semibold text-white">{{ institution.name|default:"Your Institution" }}</p>
+        <p class="truncate text-[11px] text-slate-400">Records &amp; registry office</p>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 space-y-7 overflow-y-auto px-4 pb-6">
+      <div>
+        <p class="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">Workspace</p>
+        <div class="space-y-1">
+          <a href="{% url 'core:dashboard' %}"
+             class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {% if request.path == '/' or '/dashboard' in request.path %}nav-active{% else %}text-slate-400 hover:bg-white/5 hover:text-white{% endif %}">
+            <svg class="nav-icon h-[18px] w-[18px] shrink-0 text-slate-500 transition group-hover:text-slate-300"><use href="#i-home"/></svg>
+            <span>Dashboard</span>
+          </a>
+          {% if is_student_user %}
+            <a href="{% url 'students:me' %}"
+               class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {% if '/students/' in request.path %}nav-active{% else %}text-slate-400 hover:bg-white/5 hover:text-white{% endif %}">
+              <svg class="nav-icon h-[18px] w-[18px] shrink-0 text-slate-500 transition group-hover:text-slate-300"><use href="#i-id-card"/></svg>
+              <span>My record</span>
+            </a>
+            <a href="{% url 'results:my_results' %}"
+               class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {% if '/results/my' in request.path %}nav-active{% else %}text-slate-400 hover:bg-white/5 hover:text-white{% endif %}">
+              <svg class="nav-icon h-[18px] w-[18px] shrink-0 text-slate-500 transition group-hover:text-slate-300"><use href="#i-chart"/></svg>
+              <span>My results</span>
+            </a>
+            <a href="{% url 'transcripts:list' %}"
+               class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {% if '/transcripts/' in request.path %}nav-active{% else %}text-slate-400 hover:bg-white/5 hover:text-white{% endif %}">
+              <svg class="nav-icon h-[18px] w-[18px] shrink-0 text-slate-500 transition group-hover:text-slate-300"><use href="#i-document"/></svg>
+              <span>My transcripts</span>
+              {% if nav_pending_transcripts %}
+                <span class="ml-auto rounded-full bg-gold-500/15 px-2 py-0.5 text-[10px] font-bold text-gold-300">{{ nav_pending_transcripts }}</span>
+              {% endif %}
+            </a>
+          {% else %}
+            <a href="{% url 'students:list' %}"
+               class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {% if '/students/' in request.path %}nav-active{% else %}text-slate-400 hover:bg-white/5 hover:text-white{% endif %}">
+              <svg class="nav-icon h-[18px] w-[18px] shrink-0 text-slate-500 transition group-hover:text-slate-300"><use href="#i-users"/></svg>
+              <span>Students</span>
+              {% if nav_total_students %}
+                <span class="ml-auto rounded-full bg-white/5 px-2 py-0.5 text-[10px] font-semibold text-slate-400">{{ nav_total_students }}</span>
+              {% endif %}
+            </a>
+            <a href="{% url 'courses:list' %}"
+               class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {% if '/courses/' in request.path %}nav-active{% else %}text-slate-400 hover:bg-white/5 hover:text-white{% endif %}">
+              <svg class="nav-icon h-[18px] w-[18px] shrink-0 text-slate-500 transition group-hover:text-slate-300"><use href="#i-book"/></svg>
+              <span>Courses</span>
+            </a>
+            <a href="{% url 'enrollments:list' %}"
+               class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {% if '/enrollments/' in request.path %}nav-active{% else %}text-slate-400 hover:bg-white/5 hover:text-white{% endif %}">
+              <svg class="nav-icon h-[18px] w-[18px] shrink-0 text-slate-500 transition group-hover:text-slate-300"><use href="#i-clipboard"/></svg>
+              <span>Enrollments</span>
+            </a>
+            <a href="{% url 'results:list' %}"
+               class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {% if '/results/' in request.path %}nav-active{% else %}text-slate-400 hover:bg-white/5 hover:text-white{% endif %}">
+              <svg class="nav-icon h-[18px] w-[18px] shrink-0 text-slate-500 transition group-hover:text-slate-300"><use href="#i-chart"/></svg>
+              <span>Results</span>
+              {% if nav_awaiting_results %}
+                <span class="ml-auto rounded-full bg-gold-500/15 px-2 py-0.5 text-[10px] font-bold text-gold-300">{{ nav_awaiting_results }}</span>
+              {% endif %}
+            </a>
+            <a href="{% url 'transcripts:list' %}"
+               class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {% if '/transcripts/' in request.path %}nav-active{% else %}text-slate-400 hover:bg-white/5 hover:text-white{% endif %}">
+              <svg class="nav-icon h-[18px] w-[18px] shrink-0 text-slate-500 transition group-hover:text-slate-300"><use href="#i-document"/></svg>
+              <span>Transcripts</span>
+              {% if nav_pending_transcripts %}
+                <span class="ml-auto rounded-full bg-gold-500/15 px-2 py-0.5 text-[10px] font-bold text-gold-300">{{ nav_pending_transcripts }}</span>
+              {% endif %}
+            </a>
+            <a href="{% url 'reports:index' %}"
+               class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {% if '/reports/' in request.path %}nav-active{% else %}text-slate-400 hover:bg-white/5 hover:text-white{% endif %}">
+              <svg class="nav-icon h-[18px] w-[18px] shrink-0 text-slate-500 transition group-hover:text-slate-300"><use href="#i-trending"/></svg>
+              <span>Reports</span>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if is_admin_user %}
+      <div>
+        <p class="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">Administration</p>
+        <div class="space-y-1">
+          <a href="{% url 'academics:overview' %}"
+             class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {% if '/academics/' in request.path %}nav-active{% else %}text-slate-400 hover:bg-white/5 hover:text-white{% endif %}">
+            <svg class="nav-icon h-[18px] w-[18px] shrink-0 text-slate-500 transition group-hover:text-slate-300"><use href="#i-layers"/></svg>
+            <span>Academic structure</span>
+          </a>
+          <a href="{% url 'accounts:user_list' %}"
+             class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {% if '/users/' in request.path %}nav-active{% else %}text-slate-400 hover:bg-white/5 hover:text-white{% endif %}">
+            <svg class="nav-icon h-[18px] w-[18px] shrink-0 text-slate-500 transition group-hover:text-slate-300"><use href="#i-shield"/></svg>
+            <span>User accounts</span>
+          </a>
+          <a href="{% url 'audit:list' %}"
+             class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {% if '/audit/' in request.path %}nav-active{% else %}text-slate-400 hover:bg-white/5 hover:text-white{% endif %}">
+            <svg class="nav-icon h-[18px] w-[18px] shrink-0 text-slate-500 transition group-hover:text-slate-300"><use href="#i-list"/></svg>
+            <span>Audit trail</span>
+          </a>
+          <a href="{% url 'core:settings' %}"
+             class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition {% if '/settings/' in request.path %}nav-active{% else %}text-slate-400 hover:bg-white/5 hover:text-white{% endif %}">
+            <svg class="nav-icon h-[18px] w-[18px] shrink-0 text-slate-500 transition group-hover:text-slate-300"><use href="#i-settings"/></svg>
+            <span>Settings</span>
+          </a>
+        </div>
+      </div>
+      {% endif %}
+    </nav>
+
+    <!-- Account -->
+    <div class="relative border-t border-white/10 p-4">
+      <div class="flex items-center gap-3 rounded-2xl bg-white/[0.04] p-3">
+        <div class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-xs font-bold text-white">
+          {{ request.user|initials }}
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-[13px] font-semibold text-white">{{ request.user.get_full_name|default:request.user.email }}</p>
+          <p class="truncate text-[11px] text-slate-400">{{ request.user.get_role_display }}</p>
+        </div>
+        <form method="post" action="{% url 'accounts:logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="rounded-lg p-2 text-slate-400 transition hover:bg-white/5 hover:text-white" title="Sign out" aria-label="Sign out">
+            <svg class="h-[18px] w-[18px]"><use href="#i-logout"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<div id="sidebar-overlay" class="fixed inset-0 z-40 hidden bg-ink-950/60 backdrop-blur-sm lg:hidden"></div>

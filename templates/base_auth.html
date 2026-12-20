@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Sign in{% endblock %} · Registra</title>
+  {% include "partials/styles.html" %}
+</head>
+<body class="min-h-full bg-ink-950 text-slate-800 antialiased">
+  {% include "partials/icons.html" %}
+  {% block content %}{% endblock %}
+  <div id="toast-root" class="pointer-events-none fixed right-4 top-4 z-[80] flex w-full max-w-sm flex-col gap-2 sm:right-6 sm:top-6"></div>
+</body>
+</html>

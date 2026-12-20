@@ -1,0 +1,144 @@
+- generic [ref=f18e2]:
+  - complementary [ref=f18e3]:
+    - generic [ref=f18e4]:
+      - generic [ref=f18e5]:
+        - generic [ref=f18e10]:
+          - paragraph [ref=f18e11]: Registra
+          - paragraph [ref=f18e12]: Transcript Suite
+        - button "Close menu" [ref=f18e13] [cursor=pointer]
+      - generic [ref=f18e16]:
+        - generic [ref=f18e17]: ST
+        - generic [ref=f18e18]:
+          - paragraph [ref=f18e19]: Student Transcript System
+          - paragraph [ref=f18e20]: Records & registry office
+      - navigation [ref=f18e21]:
+        - generic [ref=f18e22]:
+          - paragraph [ref=f18e23]: Workspace
+          - generic [ref=f18e24]:
+            - link "Dashboard" [ref=f18e25] [cursor=pointer]:
+              - /url: /dashboard/
+            - link "Students 2" [ref=f18e29] [cursor=pointer]:
+              - /url: /students/
+              - generic [ref=f18e32]: Students
+              - generic [ref=f18e33]: "2"
+            - link "Courses" [ref=f18e34] [cursor=pointer]:
+              - /url: /courses/
+            - link "Enrollments" [ref=f18e38] [cursor=pointer]:
+              - /url: /enrollments/
+            - link "Results" [ref=f18e42] [cursor=pointer]:
+              - /url: /results/
+            - link "Transcripts" [ref=f18e46] [cursor=pointer]:
+              - /url: /transcripts/
+            - link "Reports" [ref=f18e50] [cursor=pointer]:
+              - /url: /reports/
+        - generic [ref=f18e54]:
+          - paragraph [ref=f18e55]: Administration
+          - generic [ref=f18e56]:
+            - link "Academic structure" [ref=f18e57] [cursor=pointer]:
+              - /url: /academics/
+            - link "User accounts" [ref=f18e61] [cursor=pointer]:
+              - /url: /accounts/users/
+            - link "Audit trail" [ref=f18e65] [cursor=pointer]:
+              - /url: /audit/
+            - link "Settings" [ref=f18e69] [cursor=pointer]:
+              - /url: /settings/
+      - generic [ref=f18e74]:
+        - generic [ref=f18e75]: AB
+        - generic [ref=f18e76]:
+          - paragraph [ref=f18e77]: Amina Bello
+          - paragraph [ref=f18e78]: Super Administrator
+        - button "Sign out" [ref=f18e80] [cursor=pointer]
+  - generic [ref=f18e83]:
+    - banner [ref=f18e84]:
+      - generic [ref=f18e85]:
+        - button "Open menu" [ref=f18e86] [cursor=pointer]
+        - searchbox "Search students, courses, transcripts…" [ref=f18e91]
+        - generic [ref=f18e96]:
+          - link "Notifications" [ref=f18e97] [cursor=pointer]:
+            - /url: /transcripts/?status=pending
+          - button "AB" [ref=f18e101] [cursor=pointer]
+    - main [ref=f18e105]:
+      - generic [ref=f18e106]:
+        - generic [ref=f18e107]:
+          - paragraph [ref=f18e108]: Directory
+          - heading "Students" [level=1] [ref=f18e109]
+          - paragraph [ref=f18e110]: 2 student records across the institution.
+        - generic [ref=f18e111]:
+          - link "Export" [ref=f18e112] [cursor=pointer]:
+            - /url: /reports/
+          - link "New student" [ref=f18e115] [cursor=pointer]:
+            - /url: /students/new/
+      - generic [ref=f18e119]:
+        - searchbox "Search by name, matric number or email…" [ref=f18e121]
+        - generic [ref=f18e122]:
+          - combobox [ref=f18e123]:
+            - option "All statuses" [selected]
+            - option "Active"
+            - option "Graduated"
+            - option "Suspended"
+            - option "Withdrawn"
+          - combobox [ref=f18e124]:
+            - option "All departments" [selected]
+            - option "Computer Science"
+          - link "Reset" [ref=f18e125] [cursor=pointer]:
+            - /url: /students/
+      - generic [ref=f18e129]:
+        - generic [ref=f18e130]:
+          - paragraph [ref=f18e131]: Showing 1–2 of 2
+          - generic [ref=f18e132]: Live records
+        - table [ref=f18e135]:
+          - rowgroup [ref=f18e136]:
+            - row [ref=f18e137]:
+              - columnheader "Student" [ref=f18e138]
+              - columnheader "Programme" [ref=f18e139]
+              - columnheader "Level" [ref=f18e140]
+              - columnheader "CGPA" [ref=f18e141]
+              - columnheader "Status" [ref=f18e142]
+              - columnheader "Actions" [ref=f18e143]
+          - rowgroup [ref=f18e144]:
+            - row [ref=f18e145]:
+              - cell [ref=f18e146]:
+                - link "TS Test Student test.student@example.com" [ref=f18e147] [cursor=pointer]:
+                  - /url: /students/1/
+                  - generic [ref=f18e148]: TS
+                  - generic [ref=f18e149]:
+                    - generic [ref=f18e150]: Test Student
+                    - generic [ref=f18e151]: test.student@example.com
+              - cell [ref=f18e152]:
+                - paragraph [ref=f18e153]: —
+                - paragraph [ref=f18e154]: No department
+              - cell "—" [ref=f18e155]
+              - cell "4.00 / 5.00" [ref=f18e156]:
+                - generic [ref=f18e157]:
+                  - generic [ref=f18e158]: "4.00"
+                  - generic [ref=f18e159]: / 5.00
+              - cell "Active" [ref=f18e160]
+              - cell [ref=f18e162]:
+                - generic [ref=f18e163]:
+                  - link "View record" [ref=f18e164] [cursor=pointer]:
+                    - /url: /students/1/
+                  - link "Edit" [ref=f18e167] [cursor=pointer]:
+                    - /url: /students/1/edit/
+            - row [ref=f18e170]:
+              - cell [ref=f18e171]:
+                - link "FU Fresh User FRESHUSE8" [ref=f18e172] [cursor=pointer]:
+                  - /url: /students/2/
+                  - generic [ref=f18e173]: FU
+                  - generic [ref=f18e174]:
+                    - generic [ref=f18e175]: Fresh User
+                    - generic [ref=f18e176]: FRESHUSE8
+              - cell [ref=f18e177]:
+                - paragraph [ref=f18e178]: —
+                - paragraph [ref=f18e179]: No department
+              - cell "—" [ref=f18e180]
+              - cell "0.00 / 5.00" [ref=f18e181]:
+                - generic [ref=f18e182]:
+                  - generic [ref=f18e183]: "0.00"
+                  - generic [ref=f18e184]: / 5.00
+              - cell "Active" [ref=f18e185]
+              - cell [ref=f18e187]:
+                - generic [ref=f18e188]:
+                  - link "View record" [ref=f18e189] [cursor=pointer]:
+                    - /url: /students/2/
+                  - link "Edit" [ref=f18e192] [cursor=pointer]:
+                    - /url: /students/2/edit/

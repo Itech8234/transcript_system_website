@@ -1,0 +1,151 @@
+- generic [ref=f21e2]:
+  - complementary [ref=f21e3]:
+    - generic [ref=f21e4]:
+      - generic [ref=f21e5]:
+        - generic [ref=f21e10]:
+          - paragraph [ref=f21e11]: Registra
+          - paragraph [ref=f21e12]: Transcript Suite
+        - button "Close menu" [ref=f21e13] [cursor=pointer]
+      - generic [ref=f21e16]:
+        - generic [ref=f21e17]: ST
+        - generic [ref=f21e18]:
+          - paragraph [ref=f21e19]: Student Transcript System
+          - paragraph [ref=f21e20]: Records & registry office
+      - navigation [ref=f21e21]:
+        - generic [ref=f21e22]:
+          - paragraph [ref=f21e23]: Workspace
+          - generic [ref=f21e24]:
+            - link "Dashboard" [ref=f21e25] [cursor=pointer]:
+              - /url: /dashboard/
+            - link "Students 2" [ref=f21e29] [cursor=pointer]:
+              - /url: /students/
+              - generic [ref=f21e32]: Students
+              - generic [ref=f21e33]: "2"
+            - link "Courses" [ref=f21e34] [cursor=pointer]:
+              - /url: /courses/
+            - link "Enrollments" [ref=f21e38] [cursor=pointer]:
+              - /url: /enrollments/
+            - link "Results" [ref=f21e42] [cursor=pointer]:
+              - /url: /results/
+            - link "Transcripts" [ref=f21e46] [cursor=pointer]:
+              - /url: /transcripts/
+            - link "Reports" [ref=f21e50] [cursor=pointer]:
+              - /url: /reports/
+        - generic [ref=f21e54]:
+          - paragraph [ref=f21e55]: Administration
+          - generic [ref=f21e56]:
+            - link "Academic structure" [ref=f21e57] [cursor=pointer]:
+              - /url: /academics/
+            - link "User accounts" [ref=f21e61] [cursor=pointer]:
+              - /url: /accounts/users/
+            - link "Audit trail" [ref=f21e65] [cursor=pointer]:
+              - /url: /audit/
+            - link "Settings" [ref=f21e69] [cursor=pointer]:
+              - /url: /settings/
+      - generic [ref=f21e74]:
+        - generic [ref=f21e75]: AB
+        - generic [ref=f21e76]:
+          - paragraph [ref=f21e77]: Amina Bello
+          - paragraph [ref=f21e78]: Super Administrator
+        - button "Sign out" [ref=f21e80] [cursor=pointer]
+  - generic [ref=f21e83]:
+    - banner [ref=f21e84]:
+      - generic [ref=f21e85]:
+        - button "Open menu" [ref=f21e86] [cursor=pointer]
+        - searchbox "Search students, courses, transcripts…" [ref=f21e91]
+        - generic [ref=f21e96]:
+          - link "Notifications" [ref=f21e97] [cursor=pointer]:
+            - /url: /transcripts/?status=pending
+          - button "AB" [ref=f21e101] [cursor=pointer]
+    - main [ref=f21e105]:
+      - generic [ref=f21e106]:
+        - generic [ref=f21e107]:
+          - paragraph [ref=f21e108]: Records
+          - heading "Transcript requests" [level=1] [ref=f21e109]
+          - paragraph [ref=f21e110]: Review, approve and issue official transcripts across the institution.
+        - link "New request" [ref=f21e111] [cursor=pointer]:
+          - /url: /transcripts/new/
+      - generic [ref=f21e114]:
+        - link "Pending 0" [ref=f21e115] [cursor=pointer]:
+          - /url: /transcripts/?status=pending
+          - generic [ref=f21e116]: Pending
+          - paragraph [ref=f21e117]: "0"
+        - link "Under review 0" [ref=f21e118] [cursor=pointer]:
+          - /url: /transcripts/?status=under_review
+          - generic [ref=f21e119]: Under review
+          - paragraph [ref=f21e120]: "0"
+        - link "Approved 0" [ref=f21e121] [cursor=pointer]:
+          - /url: /transcripts/?status=approved
+          - generic [ref=f21e122]: Approved
+          - paragraph [ref=f21e123]: "0"
+        - link "Processing 0" [ref=f21e124] [cursor=pointer]:
+          - /url: /transcripts/?status=processing
+          - generic [ref=f21e125]: Processing
+          - paragraph [ref=f21e126]: "0"
+        - link "Completed 1" [ref=f21e127] [cursor=pointer]:
+          - /url: /transcripts/?status=completed
+          - generic [ref=f21e128]: Completed
+          - paragraph [ref=f21e129]: "1"
+        - link "Rejected 0" [ref=f21e130] [cursor=pointer]:
+          - /url: /transcripts/?status=rejected
+          - generic [ref=f21e131]: Rejected
+          - paragraph [ref=f21e132]: "0"
+      - generic [ref=f21e134]:
+        - searchbox "Search reference, student, matric number or destination…" [ref=f21e136]
+        - generic [ref=f21e137]:
+          - combobox [ref=f21e138]:
+            - option "All statuses" [selected]
+            - option "Pending"
+            - option "Under review"
+            - option "Approved"
+            - option "Processing"
+            - option "Completed"
+            - option "Rejected"
+          - combobox [ref=f21e139]:
+            - option "All purposes" [selected]
+            - option "Graduation"
+            - option "Transfer"
+            - option "Employment"
+            - option "Postgraduate Studies"
+            - option "Scholarship"
+            - option "Personal Copy"
+            - option "Other"
+          - link "Reset" [ref=f21e140] [cursor=pointer]:
+            - /url: /transcripts/
+      - generic [ref=f21e144]:
+        - generic [ref=f21e145]:
+          - paragraph [ref=f21e146]: Showing 1–1 of 1
+          - generic [ref=f21e147]: Verifiable records
+        - table [ref=f21e151]:
+          - rowgroup [ref=f21e152]:
+            - row [ref=f21e153]:
+              - columnheader "Reference" [ref=f21e154]
+              - columnheader "Student" [ref=f21e155]
+              - columnheader "Purpose" [ref=f21e156]
+              - columnheader "Destination" [ref=f21e157]
+              - columnheader "Status" [ref=f21e158]
+              - columnheader "Requested" [ref=f21e159]
+              - columnheader "Actions" [ref=f21e160]
+          - rowgroup [ref=f21e161]:
+            - row [ref=f21e162]:
+              - cell [ref=f21e163]:
+                - link [ref=f21e164] [cursor=pointer]:
+                  - /url: /transcripts/1/
+                  - paragraph [ref=f21e165]: TR-BCB05A2D
+                  - paragraph [ref=f21e166]: "#00001"
+              - cell "TS Test Student TEST001" [ref=f21e167]:
+                - generic [ref=f21e168]:
+                  - generic [ref=f21e169]: TS
+                  - generic [ref=f21e170]:
+                    - paragraph [ref=f21e171]: Test Student
+                    - paragraph [ref=f21e172]: TEST001
+              - cell "Personal Copy" [ref=f21e173]
+              - cell "—" [ref=f21e174]
+              - cell "Completed" [ref=f21e176]
+              - cell "01 Dec 2026" [ref=f21e178]
+              - cell [ref=f21e179]:
+                - generic [ref=f21e180]:
+                  - link "View" [ref=f21e181] [cursor=pointer]:
+                    - /url: /transcripts/1/
+                  - link "Download" [ref=f21e184] [cursor=pointer]:
+                    - /url: /transcripts/1/download/

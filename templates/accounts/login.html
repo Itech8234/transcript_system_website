@@ -1,0 +1,148 @@
+{% extends "base_auth.html" %}
+{% block title %}Sign in{% endblock %}
+
+{% block content %}
+<div class="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
+  <!-- Brand panel -->
+  <section class="relative hidden overflow-hidden bg-ink-950 lg:flex lg:flex-col">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(37,73,232,0.28),transparent_45%),radial-gradient(circle_at_80%_90%,rgba(212,169,78,0.14),transparent_40%)]"></div>
+    <div class="bg-grid absolute inset-0 opacity-60"></div>
+
+    <div class="relative flex h-full flex-col p-12 xl:p-16">
+      <div class="flex items-center gap-3">
+        <div class="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 shadow-lg shadow-gold-500/20">
+          <svg viewBox="0 0 24 24" class="h-7 w-7 text-ink-950" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m2 8.5 10-4.5 10 4.5-10 4.5-10-4.5Z"/><path d="M6 10.6V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.4"/><path d="M22 8.5V15"/>
+          </svg>
+        </div>
+        <div>
+          <p class="font-display text-3xl leading-none text-white">Registra</p>
+          <p class="mt-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-400/80">Transcript Suite</p>
+        </div>
+      </div>
+
+      <div class="my-auto max-w-lg py-16">
+        <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-medium text-gold-300">
+          <svg class="h-3.5 w-3.5"><use href="#i-shield"/></svg>
+          Official academic records
+        </p>
+        <h1 class="font-display text-5xl leading-[1.05] text-white xl:text-6xl">
+          Every credit,<br><span class="text-gold-300">accounted for.</span>
+        </h1>
+        <p class="mt-5 max-w-md text-[15px] leading-7 text-slate-400">
+          A single, secure workspace for student records, result workflows and the generation of verified official transcripts.
+        </p>
+
+        <div class="mt-10 grid gap-4">
+          <div class="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gold-500/15 text-gold-300"><svg class="h-[18px] w-[18px]"><use href="#i-verified"/></svg></span>
+            <div>
+              <p class="text-sm font-semibold text-white">Verified by design</p>
+              <p class="mt-0.5 text-xs leading-5 text-slate-400">Role-based approval trails and tamper-evident audit logging.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-500/20 text-brand-300"><svg class="h-[18px] w-[18px]"><use href="#i-document"/></svg></span>
+            <div>
+              <p class="text-sm font-semibold text-white">Transcripts in minutes</p>
+              <p class="mt-0.5 text-xs leading-5 text-slate-400">Request, review, approve and issue — with a live status timeline.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-500/15 text-emerald-300"><svg class="h-[18px] w-[18px]"><use href="#i-chart"/></svg></span>
+            <div>
+              <p class="text-sm font-semibold text-white">GPA that adds up</p>
+              <p class="mt-0.5 text-xs leading-5 text-slate-400">Configurable grading rules with semester GPA and cumulative CGPA.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative flex items-center justify-between border-t border-white/10 pt-6 text-[11px] text-slate-500">
+        <span>{{ institution.name|default:"Your Institution" }}</span>
+        <span>Secure records portal · v2.0</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form panel -->
+  <section class="relative flex items-center justify-center bg-canvas px-5 py-10 sm:px-10">
+    <div class="bg-grid-dark pointer-events-none absolute inset-0 opacity-70"></div>
+    <div class="relative w-full max-w-[420px]">
+      <div class="mb-8 flex items-center gap-3 lg:hidden">
+        <div class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600">
+          <svg viewBox="0 0 24 24" class="h-6 w-6 text-ink-950" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m2 8.5 10-4.5 10 4.5-10 4.5-10-4.5Z"/><path d="M6 10.6V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.4"/><path d="M22 8.5V15"/>
+          </svg>
+        </div>
+        <div>
+          <p class="font-display text-2xl leading-none text-ink-900">Registra</p>
+          <p class="text-[9px] font-semibold uppercase tracking-[0.22em] text-slate-400">Transcript Suite</p>
+        </div>
+      </div>
+
+      <div class="mb-8">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-600">Welcome back</p>
+        <h2 class="mt-2 font-display text-4xl text-ink-900">Sign in to your workspace</h2>
+        <p class="mt-2 text-sm leading-6 text-slate-500">Use your institutional email address to access records, results and transcripts.</p>
+      </div>
+
+      {% if form.non_field_errors %}
+        <div class="mb-5 flex items-start gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3">
+          <svg class="mt-0.5 h-5 w-5 shrink-0 text-rose-500"><use href="#i-warning"/></svg>
+          <div class="text-sm font-medium text-rose-700">
+            {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <form method="post" action="{% url 'accounts:login' %}" class="space-y-5">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+
+        <div>
+          <label for="{{ form.email.id_for_label }}" class="mb-1.5 block text-sm font-medium text-slate-700">Email address</label>
+          {{ form.email }}
+          {% for error in form.email.errors %}<p class="mt-1.5 text-xs font-medium text-rose-600">{{ error }}</p>{% endfor %}
+        </div>
+
+        <div>
+          <div class="mb-1.5 flex items-center justify-between">
+            <label for="{{ form.password.id_for_label }}" class="block text-sm font-medium text-slate-700">Password</label>
+            <span class="text-xs text-slate-400">Contact the registry to reset</span>
+          </div>
+          <div class="relative">
+            {{ form.password }}
+            <button type="button" data-password-toggle="{{ form.password.id_for_label }}"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600" aria-label="Show password">
+              <svg class="h-4 w-4"><use href="#i-eye"/></svg>
+            </button>
+          </div>
+          {% for error in form.password.errors %}<p class="mt-1.5 text-xs font-medium text-rose-600">{{ error }}</p>{% endfor %}
+        </div>
+
+        <label class="flex cursor-pointer items-center gap-2.5 text-sm text-slate-600">
+          {{ form.remember_me }}
+          <span>Keep me signed in on this device</span>
+        </label>
+
+        <button type="submit" class="group flex w-full items-center justify-center gap-2 rounded-xl bg-ink-900 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-ink-900/15 transition hover:bg-ink-800">
+          Sign in
+          <svg class="h-4 w-4 transition group-hover:translate-x-0.5"><use href="#i-arrow-right"/></svg>
+        </button>
+      </form>
+
+      <div class="mt-8 flex items-center gap-3 text-[11px] text-slate-400">
+        <span class="h-px flex-1 bg-slate-200"></span>
+        <span class="inline-flex items-center gap-1.5"><svg class="h-3.5 w-3.5"><use href="#i-lock"/></svg> Protected by role-based access</span>
+        <span class="h-px flex-1 bg-slate-200"></span>
+      </div>
+
+      <p class="mt-6 text-center text-xs leading-5 text-slate-400">
+        {{ institution.name|default:"Your Institution" }} · Records &amp; Registry Office<br>
+        © {% now "Y" %} Registra. All rights reserved.
+      </p>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'edit' %}Edit enrollment{% else %}New enrollment{% endif %}{% endblock %}
+
+{% block content %}
+<div class="mb-7">
+  <a href="{% url 'enrollments:list' %}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 transition hover:text-ink-900"><svg class="h-3.5 w-3.5"><use href="#i-arrow-left"/></svg> Back to enrollments</a>
+  <h1 class="mt-3 font-display text-4xl text-ink-900">{% if mode == 'edit' %}Edit enrollment{% else %}Register a student{% endif %}</h1>
+  <p class="mt-1.5 text-sm text-slate-500">Link a student to a course offering for a specific session and semester.</p>
+</div>
+
+<form method="post" class="space-y-5">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-700">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+
+  <section class="rounded-2xl border border-slate-200/80 bg-white shadow-card">
+    <div class="border-b border-slate-100 px-6 py-4"><h2 class="font-display text-2xl text-ink-900">Registration</h2><p class="text-xs text-slate-400">Student, course and academic period.</p></div>
+    <div class="grid gap-5 p-6 sm:grid-cols-2">
+      <div class="sm:col-span-2"><label class="mb-1.5 block text-sm font-medium text-slate-700">Student <span class="text-rose-500">*</span></label>{{ form.student }}{% for error in form.student.errors %}<p class="mt-1.5 text-xs font-medium text-rose-600">{{ error }}</p>{% endfor %}</div>
+      <div class="sm:col-span-2"><label class="mb-1.5 block text-sm font-medium text-slate-700">Course <span class="text-rose-500">*</span></label>{{ form.course }}{% for error in form.course.errors %}<p class="mt-1.5 text-xs font-medium text-rose-600">{{ error }}</p>{% endfor %}</div>
+      <div><label class="mb-1.5 block text-sm font-medium text-slate-700">Academic session <span class="text-rose-500">*</span></label>{{ form.academic_session }}</div>
+      <div><label class="mb-1.5 block text-sm font-medium text-slate-700">Semester <span class="text-rose-500">*</span></label>{{ form.semester }}</div>
+      <div><label class="mb-1.5 block text-sm font-medium text-slate-700">Status</label>{{ form.enrollment_status }}</div>
+      <div><label class="mb-1.5 block text-sm font-medium text-slate-700">Credit units</label>{{ form.credit_units }}<p class="mt-1.5 text-xs text-slate-400">Leave blank to use the course credit units.</p></div>
+      <div><label class="mb-1.5 block text-sm font-medium text-slate-700">Earned credits</label>{{ form.earned_credits }}</div>
+      <div class="sm:col-span-2"><label class="mb-1.5 block text-sm font-medium text-slate-700">Notes</label>{{ form.notes }}</div>
+    </div>
+  </section>
+
+  <div class="flex flex-col-reverse items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-5 py-4 shadow-card sm:flex-row">
+    <p class="text-xs text-slate-400">Fields marked <span class="text-rose-500">*</span> are required.</p>
+    <div class="flex items-center gap-2">
+      <a href="{% url 'enrollments:list' %}" class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:text-ink-900">Cancel</a>
+      <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-ink-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-ink-800"><svg class="h-4 w-4"><use href="#i-check"/></svg>{% if mode == 'edit' %}Save changes{% else %}Create enrollment{% endif %}</button>
+    </div>
+  </div>
+</form>
+{% endblock %}

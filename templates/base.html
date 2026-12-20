@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Dashboard{% endblock %} · Registra</title>
+  {% include "partials/styles.html" %}
+  {% block head %}{% endblock %}
+</head>
+<body class="min-h-full bg-canvas text-slate-800 antialiased"
+      hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  {% include "partials/icons.html" %}
+
+  <div class="min-h-screen">
+    {% include "partials/sidebar.html" %}
+    <div class="lg:pl-72">
+      {% include "partials/topbar.html" %}
+      <main class="mx-auto w-full max-w-[1560px] px-4 pb-20 pt-6 sm:px-6 lg:px-8">
+        {% include "partials/messages.html" %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="pointer-events-none fixed right-4 top-4 z-[80] flex w-full max-w-sm flex-col gap-2 sm:right-6 sm:top-6"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('[data-server-message]').forEach(function (el) {
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transform = 'translateX(12px)';
+          el.style.transition = 'all .2s ease';
+          setTimeout(function () { el.remove(); }, 220);
+        }, 6000);
+      });
+      document.addEventListener('click', function (event) {
+        var dismiss = event.target.closest('[data-dismiss]');
+        if (dismiss) dismiss.closest('[data-server-message]').remove();
+      });
+    });
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

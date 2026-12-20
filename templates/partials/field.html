@@ -1,0 +1,19 @@
+<div class="{% if spec.span == 'full' %}sm:col-span-2{% endif %}">
+  {% if spec.type == 'checkbox' %}
+    <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3">
+      {{ field }}
+      <span class="text-sm font-medium text-slate-700">{{ field.label }}</span>
+    </label>
+  {% else %}
+    <label for="{{ field.id_for_label }}" class="mb-1.5 block text-sm font-medium text-slate-700">
+      {{ field.label }}{% if field.field.required %}<span class="ml-0.5 text-rose-500">*</span>{% endif %}
+    </label>
+    {{ field }}
+    {% if field.help_text %}<p class="mt-1.5 text-xs leading-5 text-slate-400">{{ field.help_text }}</p>{% endif %}
+  {% endif %}
+  {% for error in field.errors %}
+    <p class="mt-1.5 flex items-center gap-1 text-xs font-medium text-rose-600">
+      <svg class="h-3.5 w-3.5"><use href="#i-warning"/></svg>{{ error }}
+    </p>
+  {% endfor %}
+</div>

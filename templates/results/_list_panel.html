@@ -1,0 +1,55 @@
+{% load ui_extras %}
+{% if rows %}
+  <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
+    <div class="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
+      <p class="text-xs font-medium text-slate-500">Showing <span class="font-semibold text-slate-700">{{ page_obj.start_index }}–{{ page_obj.end_index }}</span> of <span class="font-semibold text-slate-700">{{ page_obj.paginator.count }}</span></p>
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-50 px-2.5 py-1 text-[10px] font-semibold text-slate-500">
+        <svg class="h-3 w-3"><use href="#i-chart"/></svg> Workflow view
+      </span>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="table-shell">
+        <thead><tr><th>Course</th><th>Session</th><th>CA</th><th>Exam</th><th>Total</th><th>Grade</th><th>Status</th><th class="text-right">Actions</th></tr></thead>
+        <tbody>
+          {% for result in rows %}
+            <tr>
+              <td>
+                <a href="{% url 'results:detail' result.pk %}" class="block">
+                  <p class="text-sm font-semibold text-ink-900">{{ result.course.course_code }}</p>
+                  <p class="max-w-[240px] truncate text-[11px] text-slate-400">{{ result.course.course_title }}</p>
+                </a>
+              </td>
+              <td>
+                <p class="text-xs font-medium text-slate-600">{{ result.academic_session.name }}</p>
+                <p class="text-[11px] text-slate-400">{{ result.semester.name }}</p>
+              </td>
+              <td><span class="text-xs text-slate-500">{{ result.continuous_assessment|floatformat:0|default:"—" }}</span></td>
+              <td><span class="text-xs text-slate-500">{{ result.examination|floatformat:0|default:"—" }}</span></td>
+              <td><span class="text-sm font-semibold text-ink-900">{{ result.total_score|floatformat:0|default:"—" }}</span></td>
+              <td>
+                {% if result.grade %}
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg {% if result.grade == 'A' %}bg-emerald-50 text-emerald-700{% elif result.grade == 'B' %}bg-brand-50 text-brand-700{% elif result.grade == 'C' %}bg-sky-50 text-sky-700{% elif result.grade == 'F' %}bg-rose-50 text-rose-700{% else %}bg-slate-100 text-slate-600{% endif %} text-[11px] font-bold">{{ result.grade }}</span>
+                {% else %}<span class="text-xs text-slate-300">—</span>{% endif %}
+              </td>
+              <td><span class="inline-flex rounded-full px-2.5 py-1 text-[10px] font-semibold ring-1 ring-inset {{ result.result_status|badge }}">{{ result.get_result_status_display }}</span></td>
+              <td>
+                <div class="flex items-center justify-end gap-1">
+                  <a href="{% url 'results:detail' result.pk %}" class="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-brand-600" title="View"><svg class="h-4 w-4"><use href="#i-eye"/></svg></a>
+                  {% if result.result_status == 'draft' and is_staff_user %}
+                    <a href="{% url 'results:edit' result.pk %}" class="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-ink-900" title="Edit"><svg class="h-4 w-4"><use href="#i-edit"/></svg></a>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include "partials/pagination.html" with target="#list-panel" %}
+  </div>
+{% else %}
+  <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+    {% url 'results:create' as create_url %}
+    {% include "partials/empty_state.html" with icon="chart" title="No results found" description="Adjust your filters or enter a new course result." action_url=create_url action_label="Enter result" %}
+  </div>
+{% endif %}

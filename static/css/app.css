@@ -1,0 +1,150 @@
+/* ==========================================================================
+   Registra — UI layer styles
+   Tailwind handles layout; this file adds the details Tailwind can't express.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --brand: #2549e8;
+  --ink: #0b1220;
+  --gold: #d4a94e;
+  --canvas: #f6f7fb;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background-color: var(--canvas);
+}
+
+.font-display {
+  font-family: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Form controls used by Django-rendered forms (settings, profile, password). */
+.input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  color: #0f172a;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.input:focus {
+  border-color: #2549e8;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(37, 73, 232, 0.1);
+}
+.input::placeholder { color: #94a3b8; }
+
+select.input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2364748b'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+  background-size: 1.1rem;
+  padding-right: 2.25rem;
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+*::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* HTMX indicators */
+.htmx-indicator { opacity: 0; transition: opacity 0.18s ease; }
+.htmx-request .htmx-indicator,
+.htmx-request.htmx-indicator { opacity: 1; }
+
+/* Subtle dotted grid for the auth panel and empty states */
+.bg-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.bg-grid-dark {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Sidebar nav active accent */
+.nav-active {
+  background: linear-gradient(90deg, rgba(212, 169, 78, 0.16), rgba(212, 169, 78, 0.02));
+  color: #fff;
+  box-shadow: inset 3px 0 0 #d4a94e;
+}
+.nav-active .nav-icon { color: #e2c47a; }
+
+/* Tables */
+.table-shell { border-collapse: separate; border-spacing: 0; width: 100%; }
+.table-shell thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #f8fafc;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+.table-shell tbody td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.875rem;
+  color: #334155;
+  vertical-align: middle;
+}
+.table-shell tbody tr { transition: background-color 0.12s ease; }
+.table-shell tbody tr:hover { background: #f8fafc; }
+.table-shell tbody tr:last-child td { border-bottom: 0; }
+
+/* Modal animation */
+.modal-enter { animation: modalIn 0.18s ease-out; }
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.toast-enter { animation: toastIn 0.22s ease-out; }
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Focus ring for keyboard users */
+:focus-visible { outline: 2px solid #2549e8; outline-offset: 2px; }
+
+/* Details / disclosure */
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+
+/* Progress bars */
+.meter { height: 0.375rem; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+.meter > span { display: block; height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+
+/* Print: used by transcript preview */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+  main { padding: 0 !important; }
+}

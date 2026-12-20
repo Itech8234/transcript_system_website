@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Official transcript · {{ data.student.get_full_name }}</title>
+  {% include "partials/styles.html" %}
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .doc { box-shadow: none !important; border: 0 !important; margin: 0 !important; }
+      @page { size: A4; margin: 16mm; }
+    }
+  </style>
+</head>
+<body class="min-h-full bg-canvas text-slate-800 antialiased">
+  {% include "partials/icons.html" %}
+
+  <div class="no-print sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
+    <div class="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3">
+      <a href="{% url 'transcripts:detail' transcript.pk %}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-ink-900">
+        <svg class="h-3.5 w-3.5"><use href="#i-arrow-left"/></svg> Back to request
+      </a>
+      <div class="flex items-center gap-2">
+        <span class="hidden text-xs text-slate-400 sm:block">Print or save as PDF from your browser.</span>
+        <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 rounded-xl bg-ink-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-ink-800">
+          <svg class="h-4 w-4"><use href="#i-printer"/></svg> Print
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="mx-auto max-w-4xl px-4 py-8">
+    <article class="doc overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+      <!-- Letterhead -->
+      <header class="border-b-4 border-ink-950 px-8 py-8 sm:px-12">
+        <div class="flex flex-col items-center gap-4 text-center">
+          {% if data.institution.logo %}
+            <img src="{{ data.institution.logo.url }}" alt="" class="h-16 w-16 rounded-xl object-cover">
+          {% else %}
+            <div class="grid h-16 w-16 place-items-center rounded-2xl bg-ink-950 text-lg font-bold text-gold-300">
+              {{ data.institution.name|default:"Institution"|slice:":2"|upper }}
+            </div>
+          {% endif %}
+          <div>
+            <h1 class="font-display text-3xl text-ink-900">{{ data.institution.name|default:"Your Institution" }}</h1>
+            <p class="mt-1 text-xs text-slate-500">{{ data.institution.address|default:"Institution address" }}</p>
+            <p class="text-xs text-slate-500">{{ data.institution.email }}{% if data.institution.phone %} · {{ data.institution.phone }}{% endif %}</p>
+          </div>
+          <div class="mt-1">
+            <p class="font-display text-2xl tracking-wide text-ink-900">Official Transcript of Academic Records</p>
+            <p class="mt-1 font-mono text-[11px] text-slate-500">Reference {{ data.reference_number }}</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="px-8 py-7 sm:px-12">
+        <!-- Student identity -->
+        <section>
+          <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">Student information</h2>
+          <div class="grid gap-x-8 gap-y-2.5 text-sm sm:grid-cols-2">
+            <div class="flex justify-between gap-3 border-b border-slate-100 pb-2"><span class="text-slate-400">Name</span><span class="font-semibold text-ink-900">{{ data.student.get_full_name }}</span></div>
+            <div class="flex justify-between gap-3 border-b border-slate-100 pb-2"><span class="text-slate-400">Matriculation</span><span class="font-mono text-xs font-semibold text-ink-900">{{ data.student.matriculation_number|default:"—" }}</span></div>
+            <div class="flex justify-between gap-3 border-b border-slate-100 pb-2"><span class="text-slate-400">Faculty</span><span class="font-medium text-slate-700">{{ data.profile.faculty.name|default:"—" }}</span></div>
+            <div class="flex justify-between gap-3 border-b border-slate-100 pb-2"><span class="text-slate-400">Department</span><span class="font-medium text-slate-700">{{ data.profile.department.name|default:"—" }}</span></div>
+            <div class="flex justify-between gap-3 border-b border-slate-100 pb-2"><span class="text-slate-400">Programme</span><span class="font-medium text-slate-700">{{ data.profile.programme.name|default:"—" }}</span></div>
+            <div class="flex justify-between gap-3 border-b border-slate-100 pb-2"><span class="text-slate-400">Level</span><span class="font-medium text-slate-700">{{ data.profile.academic_level.name|default:"—" }}</span></div>
+            <div class="flex justify-between gap-3 border-b border-slate-100 pb-2"><span class="text-slate-400">Admitted</span><span class="font-medium text-slate-700">{{ data.profile.admission_year }}</span></div>
+            <div class="flex justify-between gap-3 border-b border-slate-100 pb-2"><span class="text-slate-400">Graduation</span><span class="font-medium text-slate-700">{{ data.profile.graduation_year|default:"Pending" }}</span></div>
+          </div>
+        </section>
+
+        <!-- Results by semester -->
+        <section class="mt-8">
+          <h2 class="mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">Course results</h2>
+          {% for key, group in data.semesters_data.items %}
+            <div class="mb-6 overflow-hidden rounded-xl border border-slate-200">
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 px-4 py-2.5">
+                <p class="text-xs font-bold text-ink-900">{{ group.session.name }} · {{ group.semester.name }}</p>
+                <p class="text-[11px] text-slate-500">GPA {{ group.semester_gpa|floatformat:2 }} · {{ group.total_credits }} units</p>
+              </div>
+              <table class="w-full text-left text-xs">
+                <thead>
+                  <tr class="border-b border-slate-200 text-[10px] uppercase tracking-wide text-slate-400">
+                    <th class="px-4 py-2 font-semibold">Code</th>
+                    <th class="px-4 py-2 font-semibold">Course title</th>
+                    <th class="px-3 py-2 text-center font-semibold">Units</th>
+                    <th class="px-3 py-2 text-center font-semibold">Score</th>
+                    <th class="px-3 py-2 text-center font-semibold">Grade</th>
+                    <th class="px-3 py-2 text-center font-semibold">Points</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for record in group.records %}
+                    <tr class="border-b border-slate-100 last:border-0">
+                      <td class="px-4 py-2 font-mono text-[11px] font-semibold text-ink-900">{{ record.course_code }}</td>
+                      <td class="px-4 py-2 text-slate-600">{{ record.course_title }}</td>
+                      <td class="px-3 py-2 text-center text-slate-600">{{ record.credit_units }}</td>
+                      <td class="px-3 py-2 text-center text-slate-600">{{ record.score|floatformat:0 }}</td>
+                      <td class="px-3 py-2 text-center font-bold text-slate-800">{{ record.grade }}</td>
+                      <td class="px-3 py-2 text-center text-slate-600">{{ record.grade_point|floatformat:1 }}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% empty %}
+            <p class="rounded-xl border border-dashed border-slate-200 px-4 py-8 text-center text-sm text-slate-400">No completed course results are available for this transcript.</p>
+          {% endfor %}
+        </section>
+
+        <!-- Summary -->
+        <section class="mt-6 grid gap-3 rounded-2xl bg-ink-950 p-5 text-white sm:grid-cols-4">
+          <div class="text-center">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">CGPA</p>
+            <p class="mt-1 font-display text-3xl text-gold-300">{{ data.cumulative_cgpa|floatformat:2 }}</p>
+          </div>
+          <div class="text-center">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Credits registered</p>
+            <p class="mt-1 font-display text-3xl">{{ data.total_credits_registered }}</p>
+          </div>
+          <div class="text-center">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Credits earned</p>
+            <p class="mt-1 font-display text-3xl">{{ data.total_credits_earned }}</p>
+          </div>
+          <div class="text-center">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Courses</p>
+            <p class="mt-1 font-display text-3xl">{{ data.academic_records|length }}</p>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-8 border-t border-slate-200 pt-5 text-[11px] leading-5 text-slate-400">
+          <p>This is an official transcript of the student's academic record at {{ data.institution.name|default:"the institution" }}.</p>
+          <p>Verify authenticity using reference <span class="font-mono text-slate-600">{{ data.reference_number }}</span> at the registry's public verification service.</p>
+          <p class="mt-2 italic">This document should not be distributed without proper authorization.</p>
+          <div class="mt-6 flex items-end justify-between">
+            <div>
+              <div class="h-10 w-48 border-b border-slate-300"></div>
+              <p class="mt-1">Registrar's signature</p>
+            </div>
+            <p class="font-mono text-[10px] text-slate-300">Generated {{ transcript.pdf_generated_at|default:"—" }}</p>
+          </div>
+        </footer>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

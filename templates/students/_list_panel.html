@@ -1,0 +1,73 @@
+{% load ui_extras %}
+{% if rows %}
+  <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
+    <div class="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
+      <p class="text-xs font-medium text-slate-500">
+        Showing <span class="font-semibold text-slate-700">{{ page_obj.start_index }}–{{ page_obj.end_index }}</span>
+        of <span class="font-semibold text-slate-700">{{ page_obj.paginator.count }}</span>
+      </p>
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Live records
+      </span>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="table-shell">
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Programme</th>
+            <th>Level</th>
+            <th>CGPA</th>
+            <th>Status</th>
+            <th class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for profile in rows %}
+            <tr>
+              <td>
+                <a href="{% url 'students:detail' profile.pk %}" class="flex items-center gap-3">
+                  <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 text-[10px] font-bold text-slate-500">{{ profile.user|initials }}</span>
+                  <span class="min-w-0">
+                    <span class="block truncate text-sm font-semibold text-ink-900">{{ profile.user.get_full_name }}</span>
+                    <span class="block truncate text-[11px] text-slate-400">{{ profile.matriculation_number|default:profile.user.email }}</span>
+                  </span>
+                </a>
+              </td>
+              <td>
+                <p class="max-w-[220px] truncate text-xs font-medium text-slate-600">{{ profile.programme.name|default:"—" }}</p>
+                <p class="max-w-[220px] truncate text-[11px] text-slate-400">{{ profile.department.name|default:"No department" }}</p>
+              </td>
+              <td><span class="text-xs text-slate-500">{{ profile.academic_level.name|default:"—" }}</span></td>
+              <td>
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-semibold {% if profile.cgpa_value >= 3.5 %}text-emerald-600{% elif profile.cgpa_value >= 2.5 %}text-brand-600{% else %}text-amber-600{% endif %}">{{ profile.cgpa_value|floatformat:2 }}</span>
+                  <span class="text-[10px] text-slate-300">/ 5.00</span>
+                </div>
+              </td>
+              <td><span class="inline-flex rounded-full px-2.5 py-1 text-[10px] font-semibold ring-1 ring-inset {{ profile.student_status|badge }}">{{ profile.get_student_status_display }}</span></td>
+              <td>
+                <div class="flex items-center justify-end gap-1">
+                  <a href="{% url 'students:detail' profile.pk %}" class="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-brand-600" title="View record">
+                    <svg class="h-4 w-4"><use href="#i-eye"/></svg>
+                  </a>
+                  {% if is_admin_user or is_manager_user %}
+                    <a href="{% url 'students:edit' profile.pk %}" class="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-ink-900" title="Edit">
+                      <svg class="h-4 w-4"><use href="#i-edit"/></svg>
+                    </a>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include "partials/pagination.html" with target="#list-panel" %}
+  </div>
+{% else %}
+  <div class="rounded-2xl border border-slate-200/80 bg-white shadow-card">
+    {% url 'students:create' as create_url %}
+    {% include "partials/empty_state.html" with icon="users" title="No students found" description="Try adjusting your filters, or add the first student record." action_url=create_url action_label="New student" %}
+  </div>
+{% endif %}

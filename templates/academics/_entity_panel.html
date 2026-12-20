@@ -1,0 +1,87 @@
+{% load ui_extras %}
+<div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
+  <div class="flex flex-col gap-3 border-b border-slate-100 px-5 py-4 lg:flex-row lg:items-center lg:justify-between">
+    <div>
+      <h2 class="font-display text-2xl text-ink-900">{{ cfg.title }}</h2>
+      <p class="text-xs text-slate-400">{{ cfg.description }}</p>
+    </div>
+    <div class="flex items-center gap-2">
+      <form method="get" action="{% url 'academics:entity_table' cfg.key %}"
+            hx-get="{% url 'academics:entity_table' cfg.key %}"
+            hx-trigger="keyup changed delay:300ms from:find input, search from:find input"
+            hx-target="#entity-panel" hx-swap="innerHTML"
+            class="relative">
+        <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"><use href="#i-search"/></svg>
+        <input type="search" name="q" value="{{ q }}" placeholder="Search {{ cfg.title|lower }}…"
+               class="h-10 w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-9 pr-3 text-xs text-slate-700 transition placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-500/10 sm:w-56">
+      </form>
+      <button type="button"
+              hx-get="{% url 'academics:entity_create' cfg.key %}"
+              hx-target="#modal-root" hx-swap="innerHTML"
+              class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-ink-900 px-3.5 text-xs font-semibold text-white shadow-sm transition hover:bg-ink-800">
+        <svg class="h-3.5 w-3.5"><use href="#i-plus"/></svg> Add
+      </button>
+    </div>
+  </div>
+
+  {% if rows %}
+    <div class="overflow-x-auto">
+      <table class="table-shell">
+        <thead>
+          <tr>
+            {% for col in cfg.columns %}<th>{{ col.label }}</th>{% endfor %}
+            <th class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+            <tr>
+              {% for col in cfg.columns %}
+                {% with value=row|resolve:col.attr %}
+                  <td>
+                    {% if col.type == 'bool' %}
+                      {% if value %}
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Active</span>
+                      {% else %}
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400"><span class="h-1.5 w-1.5 rounded-full bg-slate-300"></span>Inactive</span>
+                      {% endif %}
+                    {% elif col.type == 'date' %}
+                      <span class="text-xs text-slate-500">{{ value|date:"d M Y"|default:"—" }}</span>
+                    {% elif forloop.first %}
+                      <span class="text-sm font-semibold text-ink-900">{{ value|default:"—" }}</span>
+                    {% else %}
+                      <span class="text-xs text-slate-500">{{ value|default:"—" }}</span>
+                    {% endif %}
+                  </td>
+                {% endwith %}
+              {% endfor %}
+              <td>
+                <div class="flex items-center justify-end gap-1">
+                  <button type="button"
+                          hx-get="{% url 'academics:entity_edit' cfg.key row.pk %}"
+                          hx-target="#modal-root" hx-swap="innerHTML"
+                          class="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-ink-900" title="Edit">
+                    <svg class="h-4 w-4"><use href="#i-edit"/></svg>
+                  </button>
+                  <button type="button"
+                          hx-post="{% url 'academics:entity_remove' cfg.key row.pk %}"
+                          hx-confirm="Delete this {{ cfg.singular|lower }}? This cannot be undone."
+                          hx-target="#entity-panel" hx-swap="innerHTML"
+                          class="rounded-lg p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600" title="Delete">
+                    <svg class="h-4 w-4"><use href="#i-trash"/></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include "partials/pagination.html" with target="#entity-panel" %}
+  {% else %}
+    <div class="p-5">
+      {% url 'academics:overview' as overview_url %}
+      {% include "partials/empty_state.html" with icon=cfg.icon title="No records yet" description="Add the first entry to start building the academic structure." action_url=overview_url action_label="Refresh" %}
+    </div>
+  {% endif %}
+</div>

@@ -1,0 +1,160 @@
+- generic [ref=f13e2]:
+  - complementary [ref=f13e3]:
+    - generic [ref=f13e4]:
+      - generic [ref=f13e10]:
+        - paragraph [ref=f13e11]: Registra
+        - paragraph [ref=f13e12]: Transcript Suite
+      - generic [ref=f13e13]:
+        - generic [ref=f13e14]: ST
+        - generic [ref=f13e15]:
+          - paragraph [ref=f13e16]: Student Transcript System
+          - paragraph [ref=f13e17]: Records & registry office
+      - navigation [ref=f13e18]:
+        - generic [ref=f13e19]:
+          - paragraph [ref=f13e20]: Workspace
+          - generic [ref=f13e21]:
+            - link "Dashboard" [ref=f13e22] [cursor=pointer]:
+              - /url: /dashboard/
+            - link "Students 2" [ref=f13e26] [cursor=pointer]:
+              - /url: /students/
+              - generic [ref=f13e29]: Students
+              - generic [ref=f13e30]: "2"
+            - link "Courses" [ref=f13e31] [cursor=pointer]:
+              - /url: /courses/
+            - link "Enrollments" [ref=f13e35] [cursor=pointer]:
+              - /url: /enrollments/
+            - link "Results" [ref=f13e39] [cursor=pointer]:
+              - /url: /results/
+            - link "Transcripts" [ref=f13e43] [cursor=pointer]:
+              - /url: /transcripts/
+            - link "Reports" [ref=f13e47] [cursor=pointer]:
+              - /url: /reports/
+        - generic [ref=f13e51]:
+          - paragraph [ref=f13e52]: Administration
+          - generic [ref=f13e53]:
+            - link "Academic structure" [ref=f13e54] [cursor=pointer]:
+              - /url: /academics/
+            - link "User accounts" [ref=f13e58] [cursor=pointer]:
+              - /url: /accounts/users/
+            - link "Audit trail" [ref=f13e62] [cursor=pointer]:
+              - /url: /audit/
+            - link "Settings" [ref=f13e66] [cursor=pointer]:
+              - /url: /settings/
+      - generic [ref=f13e71]:
+        - generic [ref=f13e72]: AB
+        - generic [ref=f13e73]:
+          - paragraph [ref=f13e74]: Amina Bello
+          - paragraph [ref=f13e75]: Super Administrator
+        - button "Sign out" [ref=f13e77] [cursor=pointer]
+  - generic [ref=f13e80]:
+    - banner [ref=f13e81]:
+      - generic [ref=f13e82]:
+        - generic [ref=f13e83]:
+          - paragraph [ref=f13e84]: Academic records
+          - paragraph [ref=f13e85]: Results
+        - generic [ref=f13e87]:
+          - searchbox "Search students, courses, transcripts…" [ref=f13e88]
+          - generic: ⌘K
+        - generic [ref=f13e93]:
+          - generic [ref=f13e94]: Thu, 03 Dec 2026
+          - link "Notifications" [ref=f13e97] [cursor=pointer]:
+            - /url: /transcripts/?status=pending
+          - link "New student" [ref=f13e100] [cursor=pointer]:
+            - /url: /students/new/
+          - button "AB Amina Bello Super Administrator" [ref=f13e104] [cursor=pointer]:
+            - generic [ref=f13e105]: AB
+            - generic [ref=f13e106]:
+              - generic [ref=f13e107]: Amina Bello
+              - generic [ref=f13e108]: Super Administrator
+    - main [ref=f13e111]:
+      - generic [ref=f13e113]:
+        - link "All results" [ref=f13e114] [cursor=pointer]:
+          - /url: /results/
+        - generic [ref=f13e117]:
+          - heading "CS101" [level=1] [ref=f13e118]
+          - generic [ref=f13e119]: Published
+        - paragraph [ref=f13e120]: Introduction to Programming
+      - generic [ref=f13e121]:
+        - generic [ref=f13e122]:
+          - generic [ref=f13e124]:
+            - generic [ref=f13e125]:
+              - generic [ref=f13e126]:
+                - paragraph [ref=f13e127]: CA
+                - paragraph [ref=f13e128]: "85"
+              - generic [ref=f13e129]:
+                - paragraph [ref=f13e130]: Exam
+                - paragraph [ref=f13e131]: "75"
+              - generic [ref=f13e132]:
+                - paragraph [ref=f13e133]: Total
+                - paragraph [ref=f13e134]: "85"
+              - generic [ref=f13e135]:
+                - paragraph [ref=f13e136]: Grade
+                - paragraph [ref=f13e137]: A
+                - paragraph [ref=f13e138]: 5.0 pts
+            - generic [ref=f13e139]:
+              - generic [ref=f13e140]:
+                - paragraph [ref=f13e141]: Session
+                - paragraph [ref=f13e142]: 2023/2024
+              - generic [ref=f13e143]:
+                - paragraph [ref=f13e144]: Semester
+                - paragraph [ref=f13e145]: First Semester
+              - generic [ref=f13e146]:
+                - paragraph [ref=f13e147]: Level · Dept
+                - paragraph [ref=f13e148]: 100 Level · CSC
+          - generic [ref=f13e149]:
+            - generic [ref=f13e151]:
+              - heading "Workflow" [level=2] [ref=f13e152]
+              - paragraph [ref=f13e153]: Draft → Submitted → Verified → Approved → Published
+            - list [ref=f13e154]:
+              - listitem [ref=f13e155]:
+                - generic [ref=f13e161]:
+                  - paragraph [ref=f13e162]: Draft
+                  - paragraph [ref=f13e163]: 01 Dec 2026, 12:50
+              - listitem [ref=f13e164]:
+                - generic [ref=f13e170]:
+                  - paragraph [ref=f13e171]: Submitted
+                  - paragraph [ref=f13e172]: Awaiting
+              - listitem [ref=f13e173]:
+                - generic [ref=f13e179]:
+                  - paragraph [ref=f13e180]: Verified
+                  - paragraph [ref=f13e181]: Awaiting
+              - listitem [ref=f13e182]:
+                - generic [ref=f13e188]:
+                  - paragraph [ref=f13e189]: Approved
+                  - paragraph [ref=f13e190]: Awaiting
+              - listitem [ref=f13e191]:
+                - generic [ref=f13e192]: "5"
+                - generic [ref=f13e194]:
+                  - paragraph [ref=f13e195]: Published
+                  - paragraph [ref=f13e196]: Awaiting
+            - generic [ref=f13e197]: Published and visible to the student
+          - generic [ref=f13e201]:
+            - heading "Change history" [level=2] [ref=f13e202]
+            - paragraph [ref=f13e204]: No workflow changes recorded yet.
+        - generic [ref=f13e205]:
+          - generic [ref=f13e206]:
+            - heading "Details" [level=2] [ref=f13e207]
+            - generic [ref=f13e208]:
+              - generic [ref=f13e209]:
+                - term [ref=f13e210]: Programme
+                - definition [ref=f13e211]: Computer Science
+              - generic [ref=f13e212]:
+                - term [ref=f13e213]: Credit units
+                - definition [ref=f13e214]: "3"
+              - generic [ref=f13e215]:
+                - term [ref=f13e216]: Remark
+                - definition [ref=f13e217]: —
+              - generic [ref=f13e218]:
+                - term [ref=f13e219]: Entered by
+                - definition [ref=f13e220]: —
+              - generic [ref=f13e221]:
+                - term [ref=f13e222]: Entered
+                - definition [ref=f13e223]: 01 Dec 2026
+          - generic [ref=f13e224]:
+            - heading "Course" [level=2] [ref=f13e225]
+            - link "CS10 CS101 Introduction to Programming" [ref=f13e226] [cursor=pointer]:
+              - /url: /courses/1/
+              - generic [ref=f13e227]: CS10
+              - generic [ref=f13e228]:
+                - paragraph [ref=f13e229]: CS101
+                - paragraph [ref=f13e230]: Introduction to Programming

@@ -1,0 +1,124 @@
+- generic [ref=f9e2]:
+  - complementary [ref=f9e3]:
+    - generic [ref=f9e4]:
+      - generic [ref=f9e10]:
+        - paragraph [ref=f9e11]: Registra
+        - paragraph [ref=f9e12]: Transcript Suite
+      - generic [ref=f9e13]:
+        - generic [ref=f9e14]: ST
+        - generic [ref=f9e15]:
+          - paragraph [ref=f9e16]: Student Transcript System
+          - paragraph [ref=f9e17]: Records & registry office
+      - navigation [ref=f9e18]:
+        - generic [ref=f9e19]:
+          - paragraph [ref=f9e20]: Workspace
+          - generic [ref=f9e21]:
+            - link "Dashboard" [ref=f9e22] [cursor=pointer]:
+              - /url: /dashboard/
+            - link "Students 2" [ref=f9e26] [cursor=pointer]:
+              - /url: /students/
+              - generic [ref=f9e29]: Students
+              - generic [ref=f9e30]: "2"
+            - link "Courses" [ref=f9e31] [cursor=pointer]:
+              - /url: /courses/
+            - link "Enrollments" [ref=f9e35] [cursor=pointer]:
+              - /url: /enrollments/
+            - link "Results" [ref=f9e39] [cursor=pointer]:
+              - /url: /results/
+            - link "Transcripts" [ref=f9e43] [cursor=pointer]:
+              - /url: /transcripts/
+            - link "Reports" [ref=f9e47] [cursor=pointer]:
+              - /url: /reports/
+        - generic [ref=f9e51]:
+          - paragraph [ref=f9e52]: Administration
+          - generic [ref=f9e53]:
+            - link "Academic structure" [ref=f9e54] [cursor=pointer]:
+              - /url: /academics/
+            - link "User accounts" [ref=f9e58] [cursor=pointer]:
+              - /url: /accounts/users/
+            - link "Audit trail" [ref=f9e62] [cursor=pointer]:
+              - /url: /audit/
+            - link "Settings" [ref=f9e66] [cursor=pointer]:
+              - /url: /settings/
+      - generic [ref=f9e71]:
+        - generic [ref=f9e72]: AB
+        - generic [ref=f9e73]:
+          - paragraph [ref=f9e74]: Amina Bello
+          - paragraph [ref=f9e75]: Super Administrator
+        - button "Sign out" [ref=f9e77] [cursor=pointer]
+  - generic [ref=f9e80]:
+    - banner [ref=f9e81]:
+      - generic [ref=f9e82]:
+        - generic [ref=f9e83]:
+          - paragraph [ref=f9e84]: Academic records
+          - paragraph [ref=f9e85]: Academics
+        - generic [ref=f9e87]:
+          - searchbox "Search students, courses, transcripts…" [ref=f9e88]
+          - generic: ⌘K
+        - generic [ref=f9e93]:
+          - generic [ref=f9e94]: Thu, 03 Dec 2026
+          - link "Notifications" [ref=f9e97] [cursor=pointer]:
+            - /url: /transcripts/?status=pending
+          - link "New student" [ref=f9e100] [cursor=pointer]:
+            - /url: /students/new/
+          - button "AB Amina Bello Super Administrator" [ref=f9e104] [cursor=pointer]:
+            - generic [ref=f9e105]: AB
+            - generic [ref=f9e106]:
+              - generic [ref=f9e107]: Amina Bello
+              - generic [ref=f9e108]: Super Administrator
+    - main [ref=f9e111]:
+      - generic [ref=f9e112]:
+        - paragraph [ref=f9e113]: Administration
+        - heading "Academic structure" [level=1] [ref=f9e114]
+        - paragraph [ref=f9e115]: The institutional hierarchy behind every course, enrollment and transcript. Keep faculties, departments, programmes, levels and sessions current.
+      - generic [ref=f9e116]:
+        - link [ref=f9e117] [cursor=pointer]:
+          - /url: /academics/?tab=faculties
+          - paragraph [ref=f9e121]: Faculties
+          - paragraph [ref=f9e122]: "1"
+        - link [ref=f9e123] [cursor=pointer]:
+          - /url: /academics/?tab=departments
+          - paragraph [ref=f9e127]: Departments
+          - paragraph [ref=f9e128]: "1"
+        - link [ref=f9e129] [cursor=pointer]:
+          - /url: /academics/?tab=programmes
+          - paragraph [ref=f9e133]: Programmes
+          - paragraph [ref=f9e134]: "1"
+        - link [ref=f9e135] [cursor=pointer]:
+          - /url: /academics/?tab=levels
+          - paragraph [ref=f9e139]: Academic levels
+          - paragraph [ref=f9e140]: "1"
+        - link [ref=f9e141] [cursor=pointer]:
+          - /url: /academics/?tab=sessions
+          - paragraph [ref=f9e145]: Academic sessions
+          - paragraph [ref=f9e146]: "2"
+        - link [ref=f9e147] [cursor=pointer]:
+          - /url: /academics/?tab=semesters
+          - paragraph [ref=f9e151]: Semesters
+          - paragraph [ref=f9e152]: "2"
+      - generic [ref=f9e154]:
+        - generic [ref=f9e155]:
+          - generic [ref=f9e156]:
+            - heading "Faculties" [level=2] [ref=f9e157]
+            - paragraph [ref=f9e158]: Top-level academic divisions of the institution.
+          - generic [ref=f9e159]:
+            - searchbox "Search faculties…" [ref=f9e161]
+            - button "Add" [ref=f9e162] [cursor=pointer]
+        - table [ref=f9e166]:
+          - rowgroup [ref=f9e167]:
+            - row [ref=f9e168]:
+              - columnheader "Faculty" [ref=f9e169]
+              - columnheader "Code" [ref=f9e170]
+              - columnheader "Departments" [ref=f9e171]
+              - columnheader "Active" [ref=f9e172]
+              - columnheader "Actions" [ref=f9e173]
+          - rowgroup [ref=f9e174]:
+            - row [ref=f9e175]:
+              - cell "Science" [ref=f9e176]
+              - cell "SCI" [ref=f9e177]
+              - cell "—" [ref=f9e178]
+              - cell "Active" [ref=f9e179]
+              - cell [ref=f9e182]:
+                - generic [ref=f9e183]:
+                  - button "Edit" [ref=f9e184] [cursor=pointer]
+                  - button "Delete" [ref=f9e187] [cursor=pointer]

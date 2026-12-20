@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% load ui_extras %}
+{% block title %}My profile{% endblock %}
+
+{% block content %}
+<div class="mb-7">
+  <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-600">Account</p>
+  <h1 class="mt-2 font-display text-4xl text-ink-900">My profile</h1>
+  <p class="mt-1.5 text-sm text-slate-500">Manage your personal details, contact information and password.</p>
+</div>
+
+<div class="grid gap-5 xl:grid-cols-3">
+  <!-- Identity card -->
+  <aside class="space-y-5">
+    <section class="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-card">
+      <div class="h-24 bg-gradient-to-r from-ink-950 via-ink-900 to-brand-900"></div>
+      <div class="-mt-12 px-6 pb-6 text-center">
+        {% if request.user.profile_photo %}
+          <img src="{{ request.user.profile_photo.url }}" alt="" class="mx-auto h-24 w-24 rounded-2xl border-4 border-white object-cover shadow-lg">
+        {% else %}
+          <div class="mx-auto grid h-24 w-24 place-items-center rounded-2xl border-4 border-white bg-gradient-to-br from-slate-100 to-slate-200 font-display text-3xl text-slate-500 shadow-lg">
+            {{ request.user|initials }}
+          </div>
+        {% endif %}
+        <h2 class="mt-4 font-display text-2xl text-ink-900">{{ request.user.get_full_name|default:request.user.email }}</h2>
+        <p class="text-xs text-slate-400">{{ request.user.email }}</p>
+        <div class="mt-3 flex justify-center">
+          <span class="inline-flex rounded-full px-3 py-1 text-[10px] font-semibold ring-1 ring-inset {{ request.user.role|badge }}">{{ request.user.get_role_display }}</span>
+        </div>
+      </div>
+      <dl class="border-t border-slate-100 px-6 py-4 text-sm">
+        {% if request.user.matriculation_number %}
+          <div class="flex items-center justify-between gap-3 py-1.5"><dt class="text-slate-400">Matric no.</dt><dd class="font-mono text-xs font-semibold text-ink-900">{{ request.user.matriculation_number }}</dd></div>
+        {% endif %}
+        {% if request.user.employee_id %}
+          <div class="flex items-center justify-between gap-3 py-1.5"><dt class="text-slate-400">Staff ID</dt><dd class="font-mono text-xs font-semibold text-ink-900">{{ request.user.employee_id }}</dd></div>
+        {% endif %}
+        <div class="flex items-center justify-between gap-3 py-1.5"><dt class="text-slate-400">Joined</dt><dd class="font-medium text-slate-700">{{ request.user.date_joined|date:"M Y" }}</dd></div>
+        <div class="flex items-center justify-between gap-3 py-1.5"><dt class="text-slate-400">Last login</dt><dd class="font-medium text-slate-700">{{ request.user.last_login|date:"d M Y"|default:"—" }}</dd></div>
+      </dl>
+    </section>
+
+    <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+      <h2 class="font-display text-xl text-ink-900">Security</h2>
+      <p class="mt-1 text-xs leading-5 text-slate-400">Keep your account protected with a strong, unique password.</p>
+      <a href="{% url 'accounts:password_change' %}" class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:text-ink-900">
+        <svg class="h-4 w-4"><use href="#i-lock"/></svg> Change password
+      </a>
+    </section>
+  </aside>
+
+  <!-- Forms -->
+  <div class="min-w-0 space-y-5 xl:col-span-2">
+    <!-- Account details -->
+    <section class="rounded-2xl border border-slate-200/80 bg-white shadow-card">
+      <div class="border-b border-slate-100 px-6 py-4">
+        <h2 class="font-display text-2xl text-ink-900">Account details</h2>
+        <p class="text-xs text-slate-400">Your name, email address and profile photo.</p>
+      </div>
+      <form method="post" enctype="multipart/form-data" class="p-6">
+        {% csrf_token %}
+        <input type="hidden" name="section" value="account">
+        {% if account_form.non_field_errors %}
+          <div class="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{% for error in account_form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+        {% endif %}
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">First name</label>
+            {{ account_form.first_name }}
+            {% for error in account_form.first_name.errors %}<p class="mt-1.5 text-xs font-medium text-rose-600">{{ error }}</p>{% endfor %}
+          </div>
+          <div>
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">Last name</label>
+            {{ account_form.last_name }}
+            {% for error in account_form.last_name.errors %}<p class="mt-1.5 text-xs font-medium text-rose-600">{{ error }}</p>{% endfor %}
+          </div>
+          <div class="sm:col-span-2">
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">Email address</label>
+            {{ account_form.email }}
+            {% for error in account_form.email.errors %}<p class="mt-1.5 text-xs font-medium text-rose-600">{{ error }}</p>{% endfor %}
+          </div>
+          <div class="sm:col-span-2">
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">Profile photo</label>
+            {{ account_form.profile_photo }}
+            <p class="mt-1.5 text-xs text-slate-400">Square image works best. JPG or PNG, up to a few MB.</p>
+          </div>
+        </div>
+        <div class="mt-6 flex justify-end">
+          <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-ink-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-ink-800">
+            <svg class="h-4 w-4"><use href="#i-check"/></svg> Save changes
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Student personal details -->
+    {% if profile_form %}
+      <section class="rounded-2xl border border-slate-200/80 bg-white shadow-card">
+        <div class="border-b border-slate-100 px-6 py-4">
+          <h2 class="font-display text-2xl text-ink-900">Personal details</h2>
+          <p class="text-xs text-slate-400">Contact information used on your official records.</p>
+        </div>
+        <form method="post" enctype="multipart/form-data" class="p-6">
+          {% csrf_token %}
+          <input type="hidden" name="section" value="student">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label class="mb-1.5 block text-sm font-medium text-slate-700">Phone number</label>
+              {{ profile_form.phone_number }}
+              {% for error in profile_form.phone_number.errors %}<p class="mt-1.5 text-xs font-medium text-rose-600">{{ error }}</p>{% endfor %}
+            </div>
+            <div>
+              <label class="mb-1.5 block text-sm font-medium text-slate-700">Date of birth</label>
+              {{ profile_form.date_of_birth }}
+              {% for error in profile_form.date_of_birth.errors %}<p class="mt-1.5 text-xs font-medium text-rose-600">{{ error }}</p>{% endfor %}
+            </div>
+            <div>
+              <label class="mb-1.5 block text-sm font-medium text-slate-700">Gender</label>
+              {{ profile_form.gender }}
+              {% for error in profile_form.gender.errors %}<p class="mt-1.5 text-xs font-medium text-rose-600">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="sm:col-span-2">
+              <label class="mb-1.5 block text-sm font-medium text-slate-700">Address</label>
+              {{ profile_form.address }}
+              {% for error in profile_form.address.errors %}<p class="mt-1.5 text-xs font-medium text-rose-600">{{ error }}</p>{% endfor %}
+            </div>
+          </div>
+          <div class="mt-6 flex justify-end">
+            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-ink-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-ink-800">
+              <svg class="h-4 w-4"><use href="#i-check"/></svg> Save details
+            </button>
+          </div>
+        </form>
+      </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

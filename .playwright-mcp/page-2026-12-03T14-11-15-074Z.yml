@@ -1,0 +1,115 @@
+- generic [ref=f19e2]:
+  - complementary [ref=f19e3]:
+    - generic [ref=f19e4]:
+      - generic [ref=f19e5]:
+        - generic [ref=f19e10]:
+          - paragraph [ref=f19e11]: Registra
+          - paragraph [ref=f19e12]: Transcript Suite
+        - button "Close menu" [ref=f19e13] [cursor=pointer]
+      - generic [ref=f19e16]:
+        - generic [ref=f19e17]: ST
+        - generic [ref=f19e18]:
+          - paragraph [ref=f19e19]: Student Transcript System
+          - paragraph [ref=f19e20]: Records & registry office
+      - navigation [ref=f19e21]:
+        - generic [ref=f19e22]:
+          - paragraph [ref=f19e23]: Workspace
+          - generic [ref=f19e24]:
+            - link "Dashboard" [ref=f19e25] [cursor=pointer]:
+              - /url: /dashboard/
+            - link "Students 2" [ref=f19e29] [cursor=pointer]:
+              - /url: /students/
+              - generic [ref=f19e32]: Students
+              - generic [ref=f19e33]: "2"
+            - link "Courses" [ref=f19e34] [cursor=pointer]:
+              - /url: /courses/
+            - link "Enrollments" [ref=f19e38] [cursor=pointer]:
+              - /url: /enrollments/
+            - link "Results" [ref=f19e42] [cursor=pointer]:
+              - /url: /results/
+            - link "Transcripts" [ref=f19e46] [cursor=pointer]:
+              - /url: /transcripts/
+            - link "Reports" [ref=f19e50] [cursor=pointer]:
+              - /url: /reports/
+        - generic [ref=f19e54]:
+          - paragraph [ref=f19e55]: Administration
+          - generic [ref=f19e56]:
+            - link "Academic structure" [ref=f19e57] [cursor=pointer]:
+              - /url: /academics/
+            - link "User accounts" [ref=f19e61] [cursor=pointer]:
+              - /url: /accounts/users/
+            - link "Audit trail" [ref=f19e65] [cursor=pointer]:
+              - /url: /audit/
+            - link "Settings" [ref=f19e69] [cursor=pointer]:
+              - /url: /settings/
+      - generic [ref=f19e74]:
+        - generic [ref=f19e75]: AB
+        - generic [ref=f19e76]:
+          - paragraph [ref=f19e77]: Amina Bello
+          - paragraph [ref=f19e78]: Super Administrator
+        - button "Sign out" [ref=f19e80] [cursor=pointer]
+  - generic [ref=f19e83]:
+    - banner [ref=f19e84]:
+      - generic [ref=f19e85]:
+        - button "Open menu" [ref=f19e86] [cursor=pointer]
+        - searchbox "Search students, courses, transcripts…" [ref=f19e91]
+        - generic [ref=f19e96]:
+          - link "Notifications" [ref=f19e97] [cursor=pointer]:
+            - /url: /transcripts/?status=pending
+          - button "AB" [ref=f19e101] [cursor=pointer]
+    - main [ref=f19e105]:
+      - generic [ref=f19e106]:
+        - paragraph [ref=f19e107]: Administration
+        - heading "Academic structure" [level=1] [ref=f19e108]
+        - paragraph [ref=f19e109]: The institutional hierarchy behind every course, enrollment and transcript. Keep faculties, departments, programmes, levels and sessions current.
+      - generic [ref=f19e110]:
+        - link [ref=f19e111] [cursor=pointer]:
+          - /url: /academics/?tab=faculties
+          - paragraph [ref=f19e115]: Faculties
+          - paragraph [ref=f19e116]: "1"
+        - link [ref=f19e117] [cursor=pointer]:
+          - /url: /academics/?tab=departments
+          - paragraph [ref=f19e121]: Departments
+          - paragraph [ref=f19e122]: "1"
+        - link [ref=f19e123] [cursor=pointer]:
+          - /url: /academics/?tab=programmes
+          - paragraph [ref=f19e127]: Programmes
+          - paragraph [ref=f19e128]: "1"
+        - link [ref=f19e129] [cursor=pointer]:
+          - /url: /academics/?tab=levels
+          - paragraph [ref=f19e133]: Academic levels
+          - paragraph [ref=f19e134]: "1"
+        - link [ref=f19e135] [cursor=pointer]:
+          - /url: /academics/?tab=sessions
+          - paragraph [ref=f19e139]: Academic sessions
+          - paragraph [ref=f19e140]: "2"
+        - link [ref=f19e141] [cursor=pointer]:
+          - /url: /academics/?tab=semesters
+          - paragraph [ref=f19e145]: Semesters
+          - paragraph [ref=f19e146]: "2"
+      - generic [ref=f19e148]:
+        - generic [ref=f19e149]:
+          - generic [ref=f19e150]:
+            - heading "Faculties" [level=2] [ref=f19e151]
+            - paragraph [ref=f19e152]: Top-level academic divisions of the institution.
+          - generic [ref=f19e153]:
+            - searchbox "Search faculties…" [ref=f19e155]
+            - button "Add" [ref=f19e156] [cursor=pointer]
+        - table [ref=f19e160]:
+          - rowgroup [ref=f19e161]:
+            - row [ref=f19e162]:
+              - columnheader "Faculty" [ref=f19e163]
+              - columnheader "Code" [ref=f19e164]
+              - columnheader "Departments" [ref=f19e165]
+              - columnheader "Active" [ref=f19e166]
+              - columnheader "Actions" [ref=f19e167]
+          - rowgroup [ref=f19e168]:
+            - row [ref=f19e169]:
+              - cell "Science" [ref=f19e170]
+              - cell "SCI" [ref=f19e171]
+              - cell "—" [ref=f19e172]
+              - cell "Active" [ref=f19e173]
+              - cell [ref=f19e176]:
+                - generic [ref=f19e177]:
+                  - button "Edit" [ref=f19e178] [cursor=pointer]
+                  - button "Delete" [ref=f19e181] [cursor=pointer]

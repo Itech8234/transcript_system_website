@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load ui_extras %}
+{% block title %}Results{% endblock %}
+
+{% block content %}
+<div class="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+  <div>
+    <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-600">Assessment</p>
+    <h1 class="mt-2 font-display text-4xl text-ink-900">Results</h1>
+    <p class="mt-1.5 text-sm text-slate-500">Enter, verify, approve and publish course results through the workflow.</p>
+  </div>
+  <div class="flex items-center gap-2">
+    <a href="{% url 'reports:index' %}" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 shadow-sm transition hover:border-slate-300 hover:text-ink-900">
+      <svg class="h-4 w-4"><use href="#i-download"/></svg> Export
+    </a>
+    {% if is_staff_user %}
+      <a href="{% url 'results:create' %}" class="inline-flex items-center gap-2 rounded-xl bg-ink-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-ink-800">
+        <svg class="h-4 w-4"><use href="#i-plus"/></svg> Enter result
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Workflow summary -->
+<div class="mb-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-5">
+  {% for key, label in workflow_steps %}
+    <a href="{% url 'results:list' %}?status={{ key }}"
+       class="group rounded-2xl border p-4 shadow-card transition {% if status == key %}border-ink-900 bg-ink-950 text-white{% else %}border-slate-200/80 bg-white hover:-translate-y-0.5 hover:border-slate-300{% endif %}">
+      <div class="flex items-center justify-between">
+        <span class="inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ring-1 ring-inset {% if status == key %}bg-white/10 text-white ring-white/20{% else %}{{ key|badge }}{% endif %}">{{ label }}</span>
+        <span class="text-[10px] font-medium {% if status == key %}text-slate-400{% else %}text-slate-300{% endif %}">#</span>
+      </div>
+      <p class="mt-2 font-display text-3xl {% if status == key %}text-white{% else %}text-ink-900{% endif %}">{{ counts|get_item:key|default:0 }}</p>
+    </a>
+  {% endfor %}
+</div>
+
+<form id="result-filters" method="get" action="{% url 'results:list' %}"
+      hx-get="{% url 'results:list' %}" hx-target="#list-panel" hx-swap="innerHTML"
+      hx-trigger="keyup changed delay:300ms from:input[name=q], change from:select"
+      hx-push-url="true"
+      class="mb-5 rounded-2xl border border-slate-200/80 bg-white p-3 shadow-card">
+  <div class="flex flex-col gap-2.5 lg:flex-row lg:items-center">
+    <div class="relative flex-1">
+      <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"><use href="#i-search"/></svg>
+      <input type="search" name="q" value="{{ q }}" placeholder="Search by course code or title…"
+             class="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-10 pr-4 text-sm text-slate-800 transition placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-500/10">
+    </div>
+    <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:flex">
+      <select name="status" class="h-11 rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-600 focus:border-brand-500 focus:outline-none">
+        <option value="">All statuses</option>
+        <option value="draft" {% if status == 'draft' %}selected{% endif %}>Draft</option>
+        <option value="submitted" {% if status == 'submitted' %}selected{% endif %}>Submitted</option>
+        <option value="verified" {% if status == 'verified' %}selected{% endif %}>Verified</option>
+        <option value="approved" {% if status == 'approved' %}selected{% endif %}>Approved</option>
+        <option value="published" {% if status == 'published' %}selected{% endif %}>Published</option>
+      </select>
+      <select name="session" class="h-11 rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-600 focus:border-brand-500 focus:outline-none">
+        <option value="">All sessions</option>
+        {% for item in sessions %}<option value="{{ item.pk }}" {% if session == item.pk|stringformat:"s" %}selected{% endif %}>{{ item.name }}</option>{% endfor %}
+      </select>
+      <select name="semester" class="h-11 rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-600 focus:border-brand-500 focus:outline-none">
+        <option value="">All semesters</option>
+        {% for item in semesters %}<option value="{{ item.pk }}" {% if semester == item.pk|stringformat:"s" %}selected{% endif %}>{{ item.name }} · {{ item.session.name }}</option>{% endfor %}
+      </select>
+      <a href="{% url 'results:list' %}" class="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-500 transition hover:text-ink-900">
+        <svg class="h-3.5 w-3.5"><use href="#i-refresh"/></svg> Reset
+      </a>
+    </div>
+  </div>
+</form>
+
+<div id="list-panel">
+  {% include "results/_list_panel.html" %}
+</div>
+{% endblock %}

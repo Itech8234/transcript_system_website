@@ -1,0 +1,266 @@
+- generic [ref=f26e2]:
+  - complementary [ref=f26e3]:
+    - generic [ref=f26e4]:
+      - generic [ref=f26e10]:
+        - paragraph [ref=f26e11]: Registra
+        - paragraph [ref=f26e12]: Transcript Suite
+      - generic [ref=f26e13]:
+        - generic [ref=f26e14]: ST
+        - generic [ref=f26e15]:
+          - paragraph [ref=f26e16]: Student Transcript System
+          - paragraph [ref=f26e17]: Records & registry office
+      - navigation [ref=f26e18]:
+        - generic [ref=f26e19]:
+          - paragraph [ref=f26e20]: Workspace
+          - generic [ref=f26e21]:
+            - link "Dashboard" [ref=f26e22] [cursor=pointer]:
+              - /url: /dashboard/
+            - link "Students 2" [ref=f26e26] [cursor=pointer]:
+              - /url: /students/
+              - generic [ref=f26e29]: Students
+              - generic [ref=f26e30]: "2"
+            - link "Courses" [ref=f26e31] [cursor=pointer]:
+              - /url: /courses/
+            - link "Enrollments" [ref=f26e35] [cursor=pointer]:
+              - /url: /enrollments/
+            - link "Results" [ref=f26e39] [cursor=pointer]:
+              - /url: /results/
+            - link "Transcripts" [ref=f26e43] [cursor=pointer]:
+              - /url: /transcripts/
+            - link "Reports" [ref=f26e47] [cursor=pointer]:
+              - /url: /reports/
+        - generic [ref=f26e51]:
+          - paragraph [ref=f26e52]: Administration
+          - generic [ref=f26e53]:
+            - link "Academic structure" [ref=f26e54] [cursor=pointer]:
+              - /url: /academics/
+            - link "User accounts" [ref=f26e58] [cursor=pointer]:
+              - /url: /accounts/users/
+            - link "Audit trail" [ref=f26e62] [cursor=pointer]:
+              - /url: /audit/
+            - link "Settings" [ref=f26e66] [cursor=pointer]:
+              - /url: /settings/
+      - generic [ref=f26e71]:
+        - generic [ref=f26e72]: AB
+        - generic [ref=f26e73]:
+          - paragraph [ref=f26e74]: Amina Bello
+          - paragraph [ref=f26e75]: Super Administrator
+        - button "Sign out" [ref=f26e77] [cursor=pointer]
+  - generic [ref=f26e80]:
+    - banner [ref=f26e81]:
+      - generic [ref=f26e82]:
+        - generic [ref=f26e83]:
+          - paragraph [ref=f26e84]: Academic records
+          - paragraph [ref=f26e85]: Dashboard
+        - generic [ref=f26e87]:
+          - searchbox "Search students, courses, transcripts…" [ref=f26e88]
+          - generic: ⌘K
+        - generic [ref=f26e93]:
+          - generic [ref=f26e94]: Thu, 03 Dec 2026
+          - link "Notifications" [ref=f26e97] [cursor=pointer]:
+            - /url: /transcripts/?status=pending
+          - link "New student" [ref=f26e100] [cursor=pointer]:
+            - /url: /students/new/
+          - button "AB Amina Bello Super Administrator" [ref=f26e104] [cursor=pointer]:
+            - generic [ref=f26e105]: AB
+            - generic [ref=f26e106]:
+              - generic [ref=f26e107]: Amina Bello
+              - generic [ref=f26e108]: Super Administrator
+    - main [ref=f26e111]:
+      - generic [ref=f26e112]:
+        - generic [ref=f26e113]:
+          - paragraph [ref=f26e114]: Overview
+          - heading "Good to see you, Amina." [level=1] [ref=f26e115]
+          - paragraph [ref=f26e116]: Here is the state of academic records for Student Transcript System — Thursday, 3 December 2026.
+        - generic [ref=f26e117]:
+          - link "Export report" [ref=f26e118] [cursor=pointer]:
+            - /url: /reports/
+          - link "New student" [ref=f26e121] [cursor=pointer]:
+            - /url: /students/new/
+      - generic [ref=f26e124]:
+        - link [ref=f26e125] [cursor=pointer]:
+          - /url: /students/
+          - generic [ref=f26e126]: Live
+          - paragraph [ref=f26e132]: "2"
+          - paragraph [ref=f26e133]: Total students
+          - paragraph [ref=f26e134]: 2 active
+        - link [ref=f26e138] [cursor=pointer]:
+          - /url: /courses/
+          - generic [ref=f26e139]: Live
+          - paragraph [ref=f26e145]: "4"
+          - paragraph [ref=f26e146]: Active courses
+          - paragraph [ref=f26e147]: Current catalogue
+        - link [ref=f26e151] [cursor=pointer]:
+          - /url: /transcripts/?status=pending
+          - generic [ref=f26e152]: Live
+          - paragraph [ref=f26e158]: "0"
+          - paragraph [ref=f26e159]: Pending transcripts
+          - paragraph [ref=f26e160]: Awaiting action
+        - link [ref=f26e164] [cursor=pointer]:
+          - /url: /results/?status=submitted
+          - generic [ref=f26e165]: Live
+          - paragraph [ref=f26e171]: "0"
+          - paragraph [ref=f26e172]: Results in workflow
+          - paragraph [ref=f26e173]: Submitted or approved
+      - generic [ref=f26e177]:
+        - generic [ref=f26e178]:
+          - generic [ref=f26e179]:
+            - generic [ref=f26e180]:
+              - generic [ref=f26e181]:
+                - heading "Enrollment activity" [level=2] [ref=f26e182]
+                - paragraph [ref=f26e183]: New student profiles over the last six months
+              - generic [ref=f26e184]: Rolling 6 months
+            - generic [ref=f26e187]:
+              - generic [ref=f26e188]:
+                - generic [ref=f26e189]: "0"
+                - generic [ref=f26e192]: Jul
+              - generic [ref=f26e193]:
+                - generic [ref=f26e194]: "0"
+                - generic [ref=f26e197]: Aug
+              - generic [ref=f26e198]:
+                - generic [ref=f26e199]: "0"
+                - generic [ref=f26e202]: Sep
+              - generic [ref=f26e203]:
+                - generic [ref=f26e204]: "0"
+                - generic [ref=f26e207]: Oct
+              - generic [ref=f26e208]:
+                - generic [ref=f26e209]: "0"
+                - generic [ref=f26e212]: Nov
+              - generic [ref=f26e213]:
+                - generic [ref=f26e214]: "2"
+                - generic [ref=f26e217]: Dec
+          - generic [ref=f26e218]:
+            - generic [ref=f26e219]:
+              - generic [ref=f26e220]:
+                - heading "Transcript pipeline" [level=2] [ref=f26e221]
+                - paragraph [ref=f26e222]: 1 requests · 100% completed
+              - link "Open queue" [ref=f26e223] [cursor=pointer]:
+                - /url: /transcripts/
+            - generic [ref=f26e226]:
+              - generic [ref=f26e228]:
+                - generic [ref=f26e229]: Pending
+                - generic [ref=f26e230]: 0 · 0%
+              - generic [ref=f26e233]:
+                - generic [ref=f26e234]: Under review
+                - generic [ref=f26e235]: 0 · 0%
+              - generic [ref=f26e238]:
+                - generic [ref=f26e239]: Approved
+                - generic [ref=f26e240]: 0 · 0%
+              - generic [ref=f26e243]:
+                - generic [ref=f26e244]: Processing
+                - generic [ref=f26e245]: 0 · 0%
+              - generic [ref=f26e248]:
+                - generic [ref=f26e249]: Completed
+                - generic [ref=f26e250]: 1 · 100%
+              - generic [ref=f26e254]:
+                - generic [ref=f26e255]: Rejected
+                - generic [ref=f26e256]: 0 · 0%
+          - generic [ref=f26e258]:
+            - generic [ref=f26e259]:
+              - generic [ref=f26e260]:
+                - heading "Recent requests" [level=2] [ref=f26e261]
+                - paragraph [ref=f26e262]: Latest transcript activity across the institution
+              - link "View all" [ref=f26e263] [cursor=pointer]:
+                - /url: /transcripts/
+            - table [ref=f26e265]:
+              - rowgroup [ref=f26e266]:
+                - row [ref=f26e267]:
+                  - columnheader "Student" [ref=f26e268]
+                  - columnheader "Purpose" [ref=f26e269]
+                  - columnheader "Status" [ref=f26e270]
+                  - columnheader "Requested" [ref=f26e271]
+                  - columnheader [ref=f26e272]
+              - rowgroup [ref=f26e273]:
+                - row [ref=f26e274]:
+                  - cell "TS Test Student TEST001" [ref=f26e275]:
+                    - generic [ref=f26e276]:
+                      - generic [ref=f26e277]: TS
+                      - generic [ref=f26e278]:
+                        - paragraph [ref=f26e279]: Test Student
+                        - paragraph [ref=f26e280]: TEST001
+                  - cell "Personal Copy" [ref=f26e281]
+                  - cell "Completed" [ref=f26e282]
+                  - cell "01 Dec 2026" [ref=f26e284]
+                  - cell [ref=f26e285]:
+                    - link [ref=f26e286] [cursor=pointer]:
+                      - /url: /transcripts/1/
+        - generic [ref=f26e289]:
+          - generic [ref=f26e290]:
+            - heading "Quick actions" [level=2] [ref=f26e291]
+            - generic [ref=f26e292]:
+              - link [ref=f26e293] [cursor=pointer]:
+                - /url: /students/new/
+                - paragraph [ref=f26e297]: Add student
+              - link [ref=f26e298] [cursor=pointer]:
+                - /url: /results/new/
+                - paragraph [ref=f26e302]: Enter result
+              - link [ref=f26e303] [cursor=pointer]:
+                - /url: /courses/new/
+                - paragraph [ref=f26e307]: New course
+              - link [ref=f26e308] [cursor=pointer]:
+                - /url: /transcripts/
+                - paragraph [ref=f26e312]: Transcripts
+          - generic [ref=f26e313]:
+            - generic [ref=f26e314]:
+              - heading "Students by level" [level=2] [ref=f26e315]
+              - link "All" [ref=f26e316] [cursor=pointer]:
+                - /url: /students/
+            - generic [ref=f26e319]:
+              - generic [ref=f26e320]: Unassigned
+              - generic [ref=f26e321]: "2"
+          - generic [ref=f26e324]:
+            - generic [ref=f26e325]:
+              - heading "Recent activity" [level=2] [ref=f26e326]
+              - link "Audit" [ref=f26e327] [cursor=pointer]:
+                - /url: /audit/
+            - generic [ref=f26e328]:
+              - generic [ref=f26e333]:
+                - paragraph [ref=f26e334]: Login
+                - paragraph [ref=f26e335]: Amina Bello · 7 minutes ago
+              - generic [ref=f26e340]:
+                - paragraph [ref=f26e341]: Transcript Generation
+                - paragraph [ref=f26e342]: Amina Bello · 9 minutes ago
+              - generic [ref=f26e347]:
+                - paragraph [ref=f26e348]: User Deactivation
+                - paragraph [ref=f26e349]: Amina Bello · 11 minutes ago
+              - generic [ref=f26e354]:
+                - paragraph [ref=f26e355]: Transcript Generation
+                - paragraph [ref=f26e356]: Amina Bello · 11 minutes ago
+              - generic [ref=f26e361]:
+                - paragraph [ref=f26e362]: Transcript Generation
+                - paragraph [ref=f26e363]: Amina Bello · 11 minutes ago
+              - generic [ref=f26e368]:
+                - paragraph [ref=f26e369]: Transcript Approval
+                - paragraph [ref=f26e370]: Amina Bello · 11 minutes ago
+              - generic [ref=f26e375]:
+                - paragraph [ref=f26e376]: transcript_review
+                - paragraph [ref=f26e377]: Grace Mensah · 11 minutes ago
+              - generic [ref=f26e381]:
+                - paragraph [ref=f26e382]: User Deactivation
+                - paragraph [ref=f26e383]: Amina Bello · 11 minutes ago
+          - generic [ref=f26e384]:
+            - generic [ref=f26e385]:
+              - heading "New students" [level=2] [ref=f26e386]
+              - link "All" [ref=f26e387] [cursor=pointer]:
+                - /url: /students/
+            - generic [ref=f26e388]:
+              - link "FU Fresh User FRESHUSE8" [ref=f26e389] [cursor=pointer]:
+                - /url: /students/2/
+                - generic [ref=f26e390]: FU
+                - generic [ref=f26e391]:
+                  - paragraph [ref=f26e392]: Fresh User
+                  - paragraph [ref=f26e393]: FRESHUSE8
+              - link "TS Test Student No matric number" [ref=f26e396] [cursor=pointer]:
+                - /url: /students/1/
+                - generic [ref=f26e397]: TS
+                - generic [ref=f26e398]:
+                  - paragraph [ref=f26e399]: Test Student
+                  - paragraph [ref=f26e400]: No matric number
+      - generic [ref=f26e403]:
+        - generic [ref=f26e404]:
+          - generic [ref=f26e405]:
+            - heading "Results in workflow" [level=2] [ref=f26e406]
+            - paragraph [ref=f26e407]: Submitted, verified or approved results that still need attention
+          - link "Open results" [ref=f26e408] [cursor=pointer]:
+            - /url: /results/
+        - generic [ref=f26e409]: Nothing is waiting in the results workflow. 🎉

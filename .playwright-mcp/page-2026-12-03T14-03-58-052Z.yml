@@ -1,0 +1,46 @@
+- generic [ref=f2e2]:
+  - generic [ref=f2e6]:
+    - generic [ref=f2e12]:
+      - paragraph [ref=f2e13]: Registra
+      - paragraph [ref=f2e14]: Transcript Suite
+    - generic [ref=f2e15]:
+      - paragraph [ref=f2e16]: Official academic records
+      - heading "Every credit, accounted for." [level=1] [ref=f2e19]: Every credit,accounted for.
+      - paragraph [ref=f2e20]: A single, secure workspace for student records, result workflows and the generation of verified official transcripts.
+      - generic [ref=f2e21]:
+        - generic [ref=f2e26]:
+          - paragraph [ref=f2e27]: Verified by design
+          - paragraph [ref=f2e28]: Role-based approval trails and tamper-evident audit logging.
+        - generic [ref=f2e33]:
+          - paragraph [ref=f2e34]: Transcripts in minutes
+          - paragraph [ref=f2e35]: Request, review, approve and issue — with a live status timeline.
+        - generic [ref=f2e40]:
+          - paragraph [ref=f2e41]: GPA that adds up
+          - paragraph [ref=f2e42]: Configurable grading rules with semester GPA and cumulative CGPA.
+    - generic [ref=f2e43]:
+      - generic [ref=f2e44]: Student Transcript System
+      - generic [ref=f2e45]: Secure records portal · v2.0
+  - generic [ref=f2e47]:
+    - generic [ref=f2e48]:
+      - paragraph [ref=f2e49]: Welcome back
+      - heading "Sign in to your workspace" [level=2] [ref=f2e50]
+      - paragraph [ref=f2e51]: Use your institutional email address to access records, results and transcripts.
+    - generic [ref=f2e52]:
+      - generic [ref=f2e53]:
+        - generic [ref=f2e54]: Email address
+        - textbox "Email address" [active] [ref=f2e55]:
+          - /placeholder: you@institution.edu
+      - generic [ref=f2e56]:
+        - generic [ref=f2e57]:
+          - generic [ref=f2e58]: Password
+          - generic [ref=f2e59]: Contact the registry to reset
+        - generic [ref=f2e60]:
+          - textbox "Password" [ref=f2e61]:
+            - /placeholder: ••••••••
+          - button "Show password" [ref=f2e62] [cursor=pointer]
+      - generic [ref=f2e65] [cursor=pointer]:
+        - checkbox "Keep me signed in on this device" [checked] [ref=f2e66]
+        - generic [ref=f2e67]: Keep me signed in on this device
+      - button "Sign in" [ref=f2e68] [cursor=pointer]
+    - generic [ref=f2e71]: Protected by role-based access
+    - paragraph [ref=f2e77]: Student Transcript System · Records & Registry Office © 2026 Registra. All rights reserved.

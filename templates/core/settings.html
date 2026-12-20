@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+{% load ui_extras %}
+{% block title %}Settings{% endblock %}
+
+{% block content %}
+<div class="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+  <div>
+    <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-600">Administration</p>
+    <h1 class="mt-2 font-display text-4xl text-ink-900">System settings</h1>
+    <p class="mt-1.5 max-w-2xl text-sm leading-6 text-slate-500">Institution identity, transcript branding, the grading scale and system-wide configuration.</p>
+  </div>
+  <span class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-500 shadow-sm">
+    <svg class="h-3.5 w-3.5"><use href="#i-shield"/></svg> Administrator only
+  </span>
+</div>
+
+<div class="grid gap-5 xl:grid-cols-3">
+  <div class="min-w-0 space-y-5 xl:col-span-2">
+    <!-- Institution profile -->
+    <section class="rounded-2xl border border-slate-200/80 bg-white shadow-card">
+      <div class="flex items-center gap-3 border-b border-slate-100 px-6 py-4">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-brand-600"><svg class="h-5 w-5"><use href="#i-building"/></svg></span>
+        <div>
+          <h2 class="font-display text-2xl text-ink-900">Institution profile</h2>
+          <p class="text-xs text-slate-400">Appears on the portal, login screen and every transcript.</p>
+        </div>
+      </div>
+      <form method="post" enctype="multipart/form-data" class="p-6">
+        {% csrf_token %}
+        <input type="hidden" name="section" value="institution">
+        {% if institution_form.non_field_errors %}
+          <div class="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{% for error in institution_form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+        {% endif %}
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div class="sm:col-span-2">
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">Institution name <span class="text-rose-500">*</span></label>
+            {{ institution_form.name }}
+            {% for error in institution_form.name.errors %}<p class="mt-1.5 text-xs font-medium text-rose-600">{{ error }}</p>{% endfor %}
+          </div>
+          <div class="sm:col-span-2">
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">Address</label>
+            {{ institution_form.address }}
+          </div>
+          <div>
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">Phone</label>
+            {{ institution_form.phone }}
+          </div>
+          <div>
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">Email</label>
+            {{ institution_form.email }}
+          </div>
+          <div>
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">Website</label>
+            {{ institution_form.website }}
+          </div>
+          <div>
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">Established year</label>
+            {{ institution_form.established_year }}
+          </div>
+          <div class="sm:col-span-2">
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">Institution logo</label>
+            <div class="flex items-center gap-4">
+              {% if institution.logo %}
+                <img src="{{ institution.logo.url }}" alt="" class="h-14 w-14 rounded-xl border border-slate-200 object-cover">
+              {% else %}
+                <span class="grid h-14 w-14 place-items-center rounded-xl bg-slate-100 font-display text-lg text-slate-400">{{ institution.name|slice:":2"|upper }}</span>
+              {% endif %}
+              <div class="min-w-0 flex-1">{{ institution_form.logo }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-6 flex justify-end">
+          <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-ink-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-ink-800">
+            <svg class="h-4 w-4"><use href="#i-check"/></svg> Save institution
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Branding -->
+    <section class="rounded-2xl border border-slate-200/80 bg-white shadow-card">
+      <div class="flex items-center gap-3 border-b border-slate-100 px-6 py-4">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-amber-50 text-amber-600"><svg class="h-5 w-5"><use href="#i-sparkles"/></svg></span>
+        <div>
+          <h2 class="font-display text-2xl text-ink-900">Transcript branding</h2>
+          <p class="text-xs text-slate-400">Colours and typography used when generating PDF transcripts.</p>
+        </div>
+      </div>
+      <form method="post" class="p-6">
+        {% csrf_token %}
+        <input type="hidden" name="section" value="branding">
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">Primary colour</label>
+            <div class="flex items-center gap-3">{{ branding_form.primary_color }}</div>
+          </div>
+          <div>
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">Secondary colour</label>
+            <div class="flex items-center gap-3">{{ branding_form.secondary_color }}</div>
+          </div>
+          <div>
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">Accent colour</label>
+            <div class="flex items-center gap-3">{{ branding_form.accent_color }}</div>
+          </div>
+          <div>
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">Font family</label>
+            {{ branding_form.font_family }}
+          </div>
+        </div>
+        <div class="mt-6 flex justify-end">
+          <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-ink-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-ink-800">
+            <svg class="h-4 w-4"><use href="#i-check"/></svg> Save branding
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Grading scale -->
+    <section class="rounded-2xl border border-slate-200/80 bg-white shadow-card">
+      <div class="flex items-center gap-3 border-b border-slate-100 px-6 py-4">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-emerald-50 text-emerald-600"><svg class="h-5 w-5"><use href="#i-award"/></svg></span>
+        <div>
+          <h2 class="font-display text-2xl text-ink-900">Grading scale</h2>
+          <p class="text-xs text-slate-400">Grade bands and grade points used to compute GPA and CGPA.</p>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="table-shell">
+          <thead><tr><th>Grade</th><th>Score range</th><th>Grade point</th><th>Remark</th></tr></thead>
+          <tbody>
+            {% for config in grade_configs %}
+              <tr>
+                <td><span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-xs font-bold text-ink-900">{{ config.grade }}</span></td>
+                <td><span class="text-sm text-slate-600">{{ config.min_score }}–{{ config.max_score }}</span></td>
+                <td><span class="text-sm font-semibold text-ink-900">{{ config.grade_point|floatformat:2 }}</span></td>
+                <td><span class="text-xs text-slate-400">{{ config.grade_remark|default:"—" }}</span></td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4" class="text-center text-sm text-slate-400">No grade configuration defined yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- System settings side -->
+  <div class="space-y-5">
+    <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+      <div class="flex items-center gap-3">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-slate-50 text-slate-500"><svg class="h-5 w-5"><use href="#i-settings"/></svg></span>
+        <div>
+          <h2 class="font-display text-xl text-ink-900">System settings</h2>
+          <p class="text-xs text-slate-400">Key–value configuration.</p>
+        </div>
+      </div>
+      <div class="mt-4 space-y-3">
+        {% for setting in system_settings %}
+          <form method="post" action="{% url 'core:update_setting' setting.pk %}" class="rounded-xl border border-slate-100 bg-slate-50/40 p-3">
+            {% csrf_token %}
+            <label class="mb-1 block font-mono text-[11px] font-semibold text-slate-500">{{ setting.key }}</label>
+            <div class="flex items-center gap-2">
+              <input type="text" name="value" value="{{ setting.value }}" class="input !py-1.5 text-xs">
+              <button type="submit" class="shrink-0 rounded-lg bg-ink-900 px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-ink-800">Save</button>
+            </div>
+            {% if setting.description %}<p class="mt-1 text-[10px] leading-4 text-slate-400">{{ setting.description }}</p>{% endif %}
+          </form>
+        {% empty %}
+          <div class="rounded-xl border border-dashed border-slate-200 px-4 py-8 text-center">
+            <p class="text-xs font-medium text-slate-500">No system settings</p>
+            <p class="mt-1 text-[11px] text-slate-400">Add key–value settings via the admin to see them here.</p>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+      <h2 class="font-display text-xl text-ink-900">Workspace</h2>
+      <dl class="mt-4 space-y-3 text-sm">
+        <div class="flex items-center justify-between gap-3"><dt class="text-slate-400">Institution</dt><dd class="text-right font-medium text-slate-700">{{ institution.name }}</dd></div>
+        <div class="flex items-center justify-between gap-3"><dt class="text-slate-400">Established</dt><dd class="font-medium text-slate-700">{{ institution.established_year|default:"—" }}</dd></div>
+        <div class="flex items-center justify-between gap-3"><dt class="text-slate-400">Logo</dt><dd class="font-medium text-slate-700">{% if institution.logo %}Uploaded{% else %}Not set{% endif %}</dd></div>
+        <div class="flex items-center justify-between gap-3"><dt class="text-slate-400">Grade bands</dt><dd class="font-medium text-slate-700">{{ grade_configs|length }}</dd></div>
+      </dl>
+      <a href="{% url 'accounts:user_list' %}" class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:text-ink-900">
+        <svg class="h-4 w-4"><use href="#i-users"/></svg> Manage user accounts
+      </a>
+    </section>
+  </div>
+</div>
+{% endblock %}

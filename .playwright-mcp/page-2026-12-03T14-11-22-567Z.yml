@@ -1,0 +1,205 @@
+- generic [ref=f22e2]:
+  - complementary [ref=f22e3]:
+    - generic [ref=f22e4]:
+      - generic [ref=f22e5]:
+        - generic [ref=f22e10]:
+          - paragraph [ref=f22e11]: Registra
+          - paragraph [ref=f22e12]: Transcript Suite
+        - button "Close menu" [ref=f22e13] [cursor=pointer]
+      - generic [ref=f22e16]:
+        - generic [ref=f22e17]: ST
+        - generic [ref=f22e18]:
+          - paragraph [ref=f22e19]: Student Transcript System
+          - paragraph [ref=f22e20]: Records & registry office
+      - navigation [ref=f22e21]:
+        - generic [ref=f22e22]:
+          - paragraph [ref=f22e23]: Workspace
+          - generic [ref=f22e24]:
+            - link "Dashboard" [ref=f22e25] [cursor=pointer]:
+              - /url: /dashboard/
+            - link "Students 2" [ref=f22e29] [cursor=pointer]:
+              - /url: /students/
+              - generic [ref=f22e32]: Students
+              - generic [ref=f22e33]: "2"
+            - link "Courses" [ref=f22e34] [cursor=pointer]:
+              - /url: /courses/
+            - link "Enrollments" [ref=f22e38] [cursor=pointer]:
+              - /url: /enrollments/
+            - link "Results" [ref=f22e42] [cursor=pointer]:
+              - /url: /results/
+            - link "Transcripts" [ref=f22e46] [cursor=pointer]:
+              - /url: /transcripts/
+            - link "Reports" [ref=f22e50] [cursor=pointer]:
+              - /url: /reports/
+        - generic [ref=f22e54]:
+          - paragraph [ref=f22e55]: Administration
+          - generic [ref=f22e56]:
+            - link "Academic structure" [ref=f22e57] [cursor=pointer]:
+              - /url: /academics/
+            - link "User accounts" [ref=f22e61] [cursor=pointer]:
+              - /url: /accounts/users/
+            - link "Audit trail" [ref=f22e65] [cursor=pointer]:
+              - /url: /audit/
+            - link "Settings" [ref=f22e69] [cursor=pointer]:
+              - /url: /settings/
+      - generic [ref=f22e74]:
+        - generic [ref=f22e75]: AB
+        - generic [ref=f22e76]:
+          - paragraph [ref=f22e77]: Amina Bello
+          - paragraph [ref=f22e78]: Super Administrator
+        - button "Sign out" [ref=f22e80] [cursor=pointer]
+  - generic [ref=f22e83]:
+    - banner [ref=f22e84]:
+      - generic [ref=f22e85]:
+        - button "Open menu" [ref=f22e86] [cursor=pointer]
+        - searchbox "Search students, courses, transcripts…" [ref=f22e91]
+        - generic [ref=f22e96]:
+          - link "Notifications" [ref=f22e97] [cursor=pointer]:
+            - /url: /transcripts/?status=pending
+          - button "AB" [ref=f22e101] [cursor=pointer]
+    - main [ref=f22e105]:
+      - generic [ref=f22e106]:
+        - generic [ref=f22e107]:
+          - paragraph [ref=f22e108]: Assessment
+          - heading "Results" [level=1] [ref=f22e109]
+          - paragraph [ref=f22e110]: Enter, verify, approve and publish course results through the workflow.
+        - generic [ref=f22e111]:
+          - link "Export" [ref=f22e112] [cursor=pointer]:
+            - /url: /reports/
+          - link "Enter result" [ref=f22e115] [cursor=pointer]:
+            - /url: /results/new/
+      - generic [ref=f22e118]:
+        - 'link "Draft # 0" [ref=f22e119] [cursor=pointer]':
+          - /url: /results/?status=draft
+          - generic [ref=f22e120]:
+            - generic [ref=f22e121]: Draft
+            - generic [ref=f22e122]: "#"
+          - paragraph [ref=f22e123]: "0"
+        - 'link "Submitted # 0" [ref=f22e124] [cursor=pointer]':
+          - /url: /results/?status=submitted
+          - generic [ref=f22e125]:
+            - generic [ref=f22e126]: Submitted
+            - generic [ref=f22e127]: "#"
+          - paragraph [ref=f22e128]: "0"
+        - 'link "Verified # 0" [ref=f22e129] [cursor=pointer]':
+          - /url: /results/?status=verified
+          - generic [ref=f22e130]:
+            - generic [ref=f22e131]: Verified
+            - generic [ref=f22e132]: "#"
+          - paragraph [ref=f22e133]: "0"
+        - 'link "Approved # 0" [ref=f22e134] [cursor=pointer]':
+          - /url: /results/?status=approved
+          - generic [ref=f22e135]:
+            - generic [ref=f22e136]: Approved
+            - generic [ref=f22e137]: "#"
+          - paragraph [ref=f22e138]: "0"
+        - 'link "Published # 4" [ref=f22e139] [cursor=pointer]':
+          - /url: /results/?status=published
+          - generic [ref=f22e140]:
+            - generic [ref=f22e141]: Published
+            - generic [ref=f22e142]: "#"
+          - paragraph [ref=f22e143]: "4"
+      - generic [ref=f22e145]:
+        - searchbox "Search by course code or title…" [ref=f22e147]
+        - generic [ref=f22e148]:
+          - combobox [ref=f22e149]:
+            - option "All statuses" [selected]
+            - option "Draft"
+            - option "Submitted"
+            - option "Verified"
+            - option "Approved"
+            - option "Published"
+          - combobox [ref=f22e150]:
+            - option "All sessions" [selected]
+            - option "2024/2025"
+            - option "2023/2024"
+          - combobox [ref=f22e151]:
+            - option "All semesters" [selected]
+            - option "First Semester · 2023/2024"
+            - option "Second Semester · 2023/2024"
+          - link "Reset" [ref=f22e152] [cursor=pointer]:
+            - /url: /results/
+      - generic [ref=f22e156]:
+        - generic [ref=f22e157]:
+          - paragraph [ref=f22e158]: Showing 1–4 of 4
+          - generic [ref=f22e159]: Workflow view
+        - table [ref=f22e163]:
+          - rowgroup [ref=f22e164]:
+            - row [ref=f22e165]:
+              - columnheader "Course" [ref=f22e166]
+              - columnheader "Session" [ref=f22e167]
+              - columnheader "CA" [ref=f22e168]
+              - columnheader "Exam" [ref=f22e169]
+              - columnheader "Total" [ref=f22e170]
+              - columnheader "Grade" [ref=f22e171]
+              - columnheader "Status" [ref=f22e172]
+              - columnheader "Actions" [ref=f22e173]
+          - rowgroup [ref=f22e174]:
+            - row [ref=f22e175]:
+              - cell [ref=f22e176]:
+                - link [ref=f22e177] [cursor=pointer]:
+                  - /url: /results/1/
+                  - paragraph [ref=f22e178]: CS101
+                  - paragraph [ref=f22e179]: Introduction to Programming
+              - cell [ref=f22e180]:
+                - paragraph [ref=f22e181]: 2023/2024
+                - paragraph [ref=f22e182]: First Semester
+              - cell "85" [ref=f22e183]
+              - cell "75" [ref=f22e184]
+              - cell "85" [ref=f22e185]
+              - cell "A" [ref=f22e186]
+              - cell "Published" [ref=f22e188]
+              - cell [ref=f22e190]:
+                - link "View" [ref=f22e192] [cursor=pointer]:
+                  - /url: /results/1/
+            - row [ref=f22e195]:
+              - cell [ref=f22e196]:
+                - link [ref=f22e197] [cursor=pointer]:
+                  - /url: /results/3/
+                  - paragraph [ref=f22e198]: CS102
+                  - paragraph [ref=f22e199]: Data Structures
+              - cell [ref=f22e200]:
+                - paragraph [ref=f22e201]: 2023/2024
+                - paragraph [ref=f22e202]: Second Semester
+              - cell "70" [ref=f22e203]
+              - cell "65" [ref=f22e204]
+              - cell "70" [ref=f22e205]
+              - cell "A" [ref=f22e206]
+              - cell "Published" [ref=f22e208]
+              - cell [ref=f22e210]:
+                - link "View" [ref=f22e212] [cursor=pointer]:
+                  - /url: /results/3/
+            - row [ref=f22e215]:
+              - cell [ref=f22e216]:
+                - link [ref=f22e217] [cursor=pointer]:
+                  - /url: /results/2/
+                  - paragraph [ref=f22e218]: MTH101
+                  - paragraph [ref=f22e219]: Mathematics I
+              - cell [ref=f22e220]:
+                - paragraph [ref=f22e221]: 2023/2024
+                - paragraph [ref=f22e222]: First Semester
+              - cell "60" [ref=f22e223]
+              - cell "55" [ref=f22e224]
+              - cell "60" [ref=f22e225]
+              - cell "B" [ref=f22e226]
+              - cell "Published" [ref=f22e228]
+              - cell [ref=f22e230]:
+                - link "View" [ref=f22e232] [cursor=pointer]:
+                  - /url: /results/2/
+            - row [ref=f22e235]:
+              - cell [ref=f22e236]:
+                - link [ref=f22e237] [cursor=pointer]:
+                  - /url: /results/4/
+                  - paragraph [ref=f22e238]: MTH102
+                  - paragraph [ref=f22e239]: Mathematics II
+              - cell [ref=f22e240]:
+                - paragraph [ref=f22e241]: 2023/2024
+                - paragraph [ref=f22e242]: Second Semester
+              - cell "45" [ref=f22e243]
+              - cell "40" [ref=f22e244]
+              - cell "45" [ref=f22e245]
+              - cell "D" [ref=f22e246]
+              - cell "Published" [ref=f22e248]
+              - cell [ref=f22e250]:
+                - link "View" [ref=f22e252] [cursor=pointer]:
+                  - /url: /results/4/

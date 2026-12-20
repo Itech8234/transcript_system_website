@@ -1,0 +1,158 @@
+- generic [ref=f23e2]:
+  - complementary [ref=f23e3]:
+    - generic [ref=f23e4]:
+      - generic [ref=f23e5]:
+        - generic [ref=f23e10]:
+          - paragraph [ref=f23e11]: Registra
+          - paragraph [ref=f23e12]: Transcript Suite
+        - button "Close menu" [ref=f23e13] [cursor=pointer]
+      - generic [ref=f23e16]:
+        - generic [ref=f23e17]: ST
+        - generic [ref=f23e18]:
+          - paragraph [ref=f23e19]: Student Transcript System
+          - paragraph [ref=f23e20]: Records & registry office
+      - navigation [ref=f23e21]:
+        - generic [ref=f23e22]:
+          - paragraph [ref=f23e23]: Workspace
+          - generic [ref=f23e24]:
+            - link "Dashboard" [ref=f23e25] [cursor=pointer]:
+              - /url: /dashboard/
+            - link "Students 2" [ref=f23e29] [cursor=pointer]:
+              - /url: /students/
+              - generic [ref=f23e32]: Students
+              - generic [ref=f23e33]: "2"
+            - link "Courses" [ref=f23e34] [cursor=pointer]:
+              - /url: /courses/
+            - link "Enrollments" [ref=f23e38] [cursor=pointer]:
+              - /url: /enrollments/
+            - link "Results" [ref=f23e42] [cursor=pointer]:
+              - /url: /results/
+            - link "Transcripts" [ref=f23e46] [cursor=pointer]:
+              - /url: /transcripts/
+            - link "Reports" [ref=f23e50] [cursor=pointer]:
+              - /url: /reports/
+        - generic [ref=f23e54]:
+          - paragraph [ref=f23e55]: Administration
+          - generic [ref=f23e56]:
+            - link "Academic structure" [ref=f23e57] [cursor=pointer]:
+              - /url: /academics/
+            - link "User accounts" [ref=f23e61] [cursor=pointer]:
+              - /url: /accounts/users/
+            - link "Audit trail" [ref=f23e65] [cursor=pointer]:
+              - /url: /audit/
+            - link "Settings" [ref=f23e69] [cursor=pointer]:
+              - /url: /settings/
+      - generic [ref=f23e74]:
+        - generic [ref=f23e75]: AB
+        - generic [ref=f23e76]:
+          - paragraph [ref=f23e77]: Amina Bello
+          - paragraph [ref=f23e78]: Super Administrator
+        - button "Sign out" [ref=f23e80] [cursor=pointer]
+  - generic [ref=f23e83]:
+    - banner [ref=f23e84]:
+      - generic [ref=f23e85]:
+        - button "Open menu" [ref=f23e86] [cursor=pointer]
+        - searchbox "Search students, courses, transcripts…" [ref=f23e91]
+        - generic [ref=f23e96]:
+          - link "Notifications" [ref=f23e97] [cursor=pointer]:
+            - /url: /transcripts/?status=pending
+          - button "AB" [ref=f23e101] [cursor=pointer]
+    - main [ref=f23e105]:
+      - generic [ref=f23e106]:
+        - generic [ref=f23e107]:
+          - link "All transcripts" [ref=f23e108] [cursor=pointer]:
+            - /url: /transcripts/
+          - generic [ref=f23e111]:
+            - heading "Transcript request" [level=1] [ref=f23e112]
+            - generic [ref=f23e113]: Completed
+          - paragraph [ref=f23e114]: TR-BCB05A2D · submitted 01 Dec 2026, 13:01
+        - generic [ref=f23e115]:
+          - link "Preview" [ref=f23e116] [cursor=pointer]:
+            - /url: /transcripts/1/preview/
+          - link "Download PDF" [ref=f23e119] [cursor=pointer]:
+            - /url: /transcripts/1/download/
+      - generic [ref=f23e122]:
+        - generic [ref=f23e123]:
+          - generic [ref=f23e124]:
+            - generic [ref=f23e125]:
+              - generic [ref=f23e126]:
+                - generic [ref=f23e127]: TS
+                - generic [ref=f23e128]:
+                  - paragraph [ref=f23e129]: Test Student
+                  - paragraph [ref=f23e130]: TEST001
+              - generic [ref=f23e131]: Personal Copy
+            - generic [ref=f23e132]:
+              - generic [ref=f23e133]:
+                - term [ref=f23e134]: Destination
+                - definition [ref=f23e135]: —
+              - generic [ref=f23e136]:
+                - term [ref=f23e137]: Requested by
+                - definition [ref=f23e138]: Test Student
+              - generic [ref=f23e139]:
+                - term [ref=f23e140]: Recipient details
+                - definition [ref=f23e141]: No additional recipient details provided.
+          - generic [ref=f23e142]:
+            - heading "Progress" [level=2] [ref=f23e143]
+            - list [ref=f23e144]:
+              - listitem [ref=f23e145]:
+                - generic [ref=f23e151]:
+                  - paragraph [ref=f23e152]: Request submitted
+                  - paragraph [ref=f23e153]: 01 Dec 2026, 13:01
+              - listitem [ref=f23e154]:
+                - generic [ref=f23e160]:
+                  - paragraph [ref=f23e161]: Under review
+                  - paragraph [ref=f23e162]: Awaiting
+              - listitem [ref=f23e163]:
+                - generic [ref=f23e169]:
+                  - paragraph [ref=f23e170]: Approved
+                  - paragraph [ref=f23e171]: 03 Dec 2026, 14:02
+              - listitem [ref=f23e172]:
+                - generic [ref=f23e177]:
+                  - paragraph [ref=f23e178]: Issued
+                  - paragraph [ref=f23e179]: 03 Dec 2026, 14:02
+            - button "Reissue PDF" [ref=f23e183] [cursor=pointer]
+        - generic [ref=f23e186]:
+          - generic [ref=f23e187]:
+            - heading "Issuance" [level=2] [ref=f23e188]
+            - generic [ref=f23e189]:
+              - generic [ref=f23e190]:
+                - term [ref=f23e191]: Reference
+                - definition [ref=f23e192]: TR-BCB05A2D
+              - generic [ref=f23e193]:
+                - term [ref=f23e194]: Issued
+                - definition [ref=f23e195]: 03 Dec 2026
+              - generic [ref=f23e196]:
+                - term [ref=f23e197]: Issued by
+                - definition [ref=f23e198]: Amina Bello
+              - generic [ref=f23e199]:
+                - term [ref=f23e200]: Reissues
+                - definition [ref=f23e201]: "0"
+            - generic [ref=f23e202]:
+              - paragraph [ref=f23e203]: Verification code
+              - paragraph [ref=f23e206]: VER-TR-BCB05A2D
+              - link "Open public verification" [ref=f23e207] [cursor=pointer]:
+                - /url: /transcripts/verify/VER-TR-BCB05A2D/
+          - generic [ref=f23e210]:
+            - heading "Request metadata" [level=2] [ref=f23e211]
+            - generic [ref=f23e212]:
+              - generic [ref=f23e213]:
+                - term [ref=f23e214]: Status
+                - definition [ref=f23e215]:
+                  - generic [ref=f23e216]: Completed
+              - generic [ref=f23e217]:
+                - term [ref=f23e218]: Downloads
+                - definition [ref=f23e219]: "1"
+              - generic [ref=f23e220]:
+                - term [ref=f23e221]: Processed by
+                - definition [ref=f23e222]: Amina Bello
+              - generic [ref=f23e223]:
+                - term [ref=f23e224]: Decision date
+                - definition [ref=f23e225]: 03 Dec 2026
+          - generic [ref=f23e226]:
+            - heading "Student" [level=2] [ref=f23e227]
+            - link "TS Test Student TEST001" [ref=f23e228] [cursor=pointer]:
+              - /url: /students/1/
+              - generic [ref=f23e229]: TS
+              - generic [ref=f23e230]:
+                - paragraph [ref=f23e231]: Test Student
+                - paragraph [ref=f23e232]: TEST001

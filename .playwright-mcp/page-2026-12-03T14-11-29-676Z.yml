@@ -1,0 +1,174 @@
+- generic [ref=f24e2]:
+  - complementary [ref=f24e3]:
+    - generic [ref=f24e4]:
+      - generic [ref=f24e5]:
+        - generic [ref=f24e10]:
+          - paragraph [ref=f24e11]: Registra
+          - paragraph [ref=f24e12]: Transcript Suite
+        - button "Close menu" [ref=f24e13] [cursor=pointer]
+      - generic [ref=f24e16]:
+        - generic [ref=f24e17]: ST
+        - generic [ref=f24e18]:
+          - paragraph [ref=f24e19]: Student Transcript System
+          - paragraph [ref=f24e20]: Records & registry office
+      - navigation [ref=f24e21]:
+        - generic [ref=f24e22]:
+          - paragraph [ref=f24e23]: Workspace
+          - generic [ref=f24e24]:
+            - link "Dashboard" [ref=f24e25] [cursor=pointer]:
+              - /url: /dashboard/
+            - link "Students 2" [ref=f24e29] [cursor=pointer]:
+              - /url: /students/
+              - generic [ref=f24e32]: Students
+              - generic [ref=f24e33]: "2"
+            - link "Courses" [ref=f24e34] [cursor=pointer]:
+              - /url: /courses/
+            - link "Enrollments" [ref=f24e38] [cursor=pointer]:
+              - /url: /enrollments/
+            - link "Results" [ref=f24e42] [cursor=pointer]:
+              - /url: /results/
+            - link "Transcripts" [ref=f24e46] [cursor=pointer]:
+              - /url: /transcripts/
+            - link "Reports" [ref=f24e50] [cursor=pointer]:
+              - /url: /reports/
+        - generic [ref=f24e54]:
+          - paragraph [ref=f24e55]: Administration
+          - generic [ref=f24e56]:
+            - link "Academic structure" [ref=f24e57] [cursor=pointer]:
+              - /url: /academics/
+            - link "User accounts" [ref=f24e61] [cursor=pointer]:
+              - /url: /accounts/users/
+            - link "Audit trail" [ref=f24e65] [cursor=pointer]:
+              - /url: /audit/
+            - link "Settings" [ref=f24e69] [cursor=pointer]:
+              - /url: /settings/
+      - generic [ref=f24e74]:
+        - generic [ref=f24e75]: AB
+        - generic [ref=f24e76]:
+          - paragraph [ref=f24e77]: Amina Bello
+          - paragraph [ref=f24e78]: Super Administrator
+        - button "Sign out" [ref=f24e80] [cursor=pointer]
+  - generic [ref=f24e83]:
+    - banner [ref=f24e84]:
+      - generic [ref=f24e85]:
+        - button "Open menu" [ref=f24e86] [cursor=pointer]
+        - searchbox "Search students, courses, transcripts…" [ref=f24e91]
+        - generic [ref=f24e96]:
+          - link "Notifications" [ref=f24e97] [cursor=pointer]:
+            - /url: /transcripts/?status=pending
+          - button "AB" [ref=f24e101] [cursor=pointer]
+    - main [ref=f24e105]:
+      - generic [ref=f24e106]:
+        - generic [ref=f24e107]:
+          - paragraph [ref=f24e108]: Administration
+          - heading "System settings" [level=1] [ref=f24e109]
+          - paragraph [ref=f24e110]: Institution identity, transcript branding, the grading scale and system-wide configuration.
+        - generic [ref=f24e111]: Administrator only
+      - generic [ref=f24e114]:
+        - generic [ref=f24e115]:
+          - generic [ref=f24e116]:
+            - generic [ref=f24e121]:
+              - heading "Institution profile" [level=2] [ref=f24e122]
+              - paragraph [ref=f24e123]: Appears on the portal, login screen and every transcript.
+            - generic [ref=f24e124]:
+              - generic [ref=f24e125]:
+                - generic [ref=f24e126]:
+                  - generic [ref=f24e127]: Institution name *
+                  - textbox [ref=f24e128]: Student Transcript System
+                - generic [ref=f24e129]:
+                  - generic [ref=f24e130]: Address
+                  - textbox [ref=f24e131]
+                - generic [ref=f24e132]:
+                  - generic [ref=f24e133]: Phone
+                  - textbox [ref=f24e134]
+                - generic [ref=f24e135]:
+                  - generic [ref=f24e136]: Email
+                  - textbox [ref=f24e137]
+                - generic [ref=f24e138]:
+                  - generic [ref=f24e139]: Website
+                  - textbox [ref=f24e140]
+                - generic [ref=f24e141]:
+                  - generic [ref=f24e142]: Established year
+                  - spinbutton [ref=f24e143]
+                - generic [ref=f24e144]:
+                  - generic [ref=f24e145]: Institution logo
+                  - generic [ref=f24e146]:
+                    - generic [ref=f24e147]: ST
+                    - button "Choose File" [ref=f24e149]
+              - button "Save institution" [ref=f24e151] [cursor=pointer]
+          - generic [ref=f24e154]:
+            - generic [ref=f24e159]:
+              - heading "Transcript branding" [level=2] [ref=f24e160]
+              - paragraph [ref=f24e161]: Colours and typography used when generating PDF transcripts.
+            - generic [ref=f24e162]:
+              - generic [ref=f24e163]:
+                - generic [ref=f24e164]:
+                  - generic [ref=f24e165]: Primary colour
+                  - textbox [ref=f24e167]: "#2c3e50"
+                - generic [ref=f24e168]:
+                  - generic [ref=f24e169]: Secondary colour
+                  - textbox [ref=f24e171]: "#34495e"
+                - generic [ref=f24e172]:
+                  - generic [ref=f24e173]: Accent colour
+                  - textbox [ref=f24e175]: "#3498db"
+                - generic [ref=f24e176]:
+                  - generic [ref=f24e177]: Font family
+                  - textbox [ref=f24e178]: Roboto
+              - button "Save branding" [ref=f24e180] [cursor=pointer]
+          - generic [ref=f24e183]:
+            - generic [ref=f24e188]:
+              - heading "Grading scale" [level=2] [ref=f24e189]
+              - paragraph [ref=f24e190]: Grade bands and grade points used to compute GPA and CGPA.
+            - table [ref=f24e192]:
+              - rowgroup [ref=f24e193]:
+                - row [ref=f24e194]:
+                  - columnheader "Grade" [ref=f24e195]
+                  - columnheader "Score range" [ref=f24e196]
+                  - columnheader "Grade point" [ref=f24e197]
+                  - columnheader "Remark" [ref=f24e198]
+              - rowgroup [ref=f24e199]:
+                - row [ref=f24e200]:
+                  - cell "A" [ref=f24e201]
+                  - cell "70–100" [ref=f24e203]
+                  - cell "5.00" [ref=f24e204]
+                  - cell "Excellent" [ref=f24e205]
+                - row [ref=f24e206]:
+                  - cell "B" [ref=f24e207]
+                  - cell "60–69" [ref=f24e209]
+                  - cell "4.00" [ref=f24e210]
+                  - cell "Very Good" [ref=f24e211]
+                - row [ref=f24e212]:
+                  - cell "C" [ref=f24e213]
+                  - cell "50–59" [ref=f24e215]
+                  - cell "3.00" [ref=f24e216]
+                  - cell "Good" [ref=f24e217]
+                - row [ref=f24e218]:
+                  - cell "F" [ref=f24e219]
+                  - cell "0–39" [ref=f24e221]
+                  - cell "0.00" [ref=f24e222]
+                  - cell "Fail" [ref=f24e223]
+        - generic [ref=f24e224]:
+          - generic [ref=f24e225]:
+            - generic [ref=f24e230]:
+              - heading "System settings" [level=2] [ref=f24e231]
+              - paragraph [ref=f24e232]: Key–value configuration.
+            - generic [ref=f24e234]:
+              - paragraph [ref=f24e235]: No system settings
+              - paragraph [ref=f24e236]: Add key–value settings via the admin to see them here.
+          - generic [ref=f24e237]:
+            - heading "Workspace" [level=2] [ref=f24e238]
+            - generic [ref=f24e239]:
+              - generic [ref=f24e240]:
+                - term [ref=f24e241]: Institution
+                - definition [ref=f24e242]: Student Transcript System
+              - generic [ref=f24e243]:
+                - term [ref=f24e244]: Established
+                - definition [ref=f24e245]: —
+              - generic [ref=f24e246]:
+                - term [ref=f24e247]: Logo
+                - definition [ref=f24e248]: Not set
+              - generic [ref=f24e249]:
+                - term [ref=f24e250]: Grade bands
+                - definition [ref=f24e251]: "4"
+            - link "Manage user accounts" [ref=f24e252] [cursor=pointer]:
+              - /url: /accounts/users/

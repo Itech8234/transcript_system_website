@@ -1,0 +1,63 @@
+{% load ui_extras %}
+{% if rows %}
+  <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
+    <div class="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
+      <p class="text-xs font-medium text-slate-500">Showing <span class="font-semibold text-slate-700">{{ page_obj.start_index }}–{{ page_obj.end_index }}</span> of <span class="font-semibold text-slate-700">{{ page_obj.paginator.count }}</span></p>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="table-shell">
+        <thead>
+          <tr>
+            {% if not is_student_view %}<th>Student</th>{% endif %}
+            <th>Course</th><th>Session</th><th>Units</th><th>Status</th><th>Grade</th><th class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+            <tr>
+              {% if not is_student_view %}
+                <td>
+                  <a href="{% url 'students:detail' row.student.student_profile.pk %}" class="block">
+                    <p class="text-sm font-semibold text-ink-900">{{ row.student.get_full_name }}</p>
+                    <p class="text-[11px] text-slate-400">{{ row.student.matriculation_number|default:row.student.email }}</p>
+                  </a>
+                </td>
+              {% endif %}
+              <td>
+                <a href="{% url 'courses:detail' row.course.pk %}" class="block">
+                  <p class="text-sm font-semibold text-ink-900">{{ row.course.course_code }}</p>
+                  <p class="max-w-[240px] truncate text-[11px] text-slate-400">{{ row.course.course_title }}</p>
+                </a>
+              </td>
+              <td><span class="text-xs text-slate-500">{{ row.academic_session.name }} · {{ row.semester.name }}</span></td>
+              <td><span class="inline-flex h-7 min-w-7 items-center justify-center rounded-lg bg-slate-50 px-2 text-xs font-semibold text-slate-600">{{ row.credit_units }}</span></td>
+              <td><span class="inline-flex rounded-full px-2.5 py-1 text-[10px] font-semibold ring-1 ring-inset {{ row.enrollment_status|badge }}">{{ row.get_enrollment_status_display }}</span></td>
+              <td>
+                {% if row.grade %}
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-[11px] font-bold text-slate-700">{{ row.grade }}</span>
+                {% else %}<span class="text-xs text-slate-300">—</span>{% endif %}
+              </td>
+              <td>
+                <div class="flex items-center justify-end gap-1">
+                  {% if not is_student_view %}
+                    <a href="{% url 'enrollments:edit' row.pk %}" class="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-ink-900" title="Edit"><svg class="h-4 w-4"><use href="#i-edit"/></svg></a>
+                    <form method="post" action="{% url 'enrollments:delete' row.pk %}" onsubmit="return confirm('Remove this enrollment?');">
+                      {% csrf_token %}
+                      <button type="submit" class="rounded-lg p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600" title="Remove"><svg class="h-4 w-4"><use href="#i-trash"/></svg></button>
+                    </form>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include "partials/pagination.html" with target="#list-panel" %}
+  </div>
+{% else %}
+  <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+    {% url 'enrollments:create' as create_url %}
+    {% include "partials/empty_state.html" with icon="clipboard" title="No enrollments found" description="Register a student for a course to get started." action_url=create_url action_label="New enrollment" %}
+  </div>
+{% endif %}

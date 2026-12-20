@@ -1,0 +1,22 @@
+{% if messages %}
+<div class="mb-5 space-y-2">
+  {% for message in messages %}
+    <div data-server-message class="flex items-start gap-3 rounded-2xl border px-4 py-3 shadow-sm
+      {% if 'success' in message.tags %}border-emerald-200 bg-emerald-50/80 text-emerald-800
+      {% elif 'error' in message.tags or 'danger' in message.tags %}border-rose-200 bg-rose-50/80 text-rose-800
+      {% elif 'warning' in message.tags %}border-amber-200 bg-amber-50/80 text-amber-800
+      {% else %}border-sky-200 bg-sky-50/80 text-sky-800{% endif %}">
+      <span class="mt-0.5 shrink-0">
+        {% if 'success' in message.tags %}<svg class="h-5 w-5 text-emerald-500"><use href="#i-check"/></svg>
+        {% elif 'error' in message.tags or 'danger' in message.tags %}<svg class="h-5 w-5 text-rose-500"><use href="#i-warning"/></svg>
+        {% elif 'warning' in message.tags %}<svg class="h-5 w-5 text-amber-500"><use href="#i-warning"/></svg>
+        {% else %}<svg class="h-5 w-5 text-sky-500"><use href="#i-sparkles"/></svg>{% endif %}
+      </span>
+      <p class="flex-1 text-sm font-medium">{{ message }}</p>
+      <button type="button" data-dismiss class="rounded-lg p-1 text-current/60 transition hover:bg-black/5" aria-label="Dismiss">
+        <svg class="h-4 w-4"><use href="#i-x"/></svg>
+      </button>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}

@@ -1,0 +1,183 @@
+- generic [ref=f7e2]:
+  - complementary [ref=f7e3]:
+    - generic [ref=f7e4]:
+      - generic [ref=f7e10]:
+        - paragraph [ref=f7e11]: Registra
+        - paragraph [ref=f7e12]: Transcript Suite
+      - generic [ref=f7e13]:
+        - generic [ref=f7e14]: ST
+        - generic [ref=f7e15]:
+          - paragraph [ref=f7e16]: Student Transcript System
+          - paragraph [ref=f7e17]: Records & registry office
+      - navigation [ref=f7e18]:
+        - generic [ref=f7e19]:
+          - paragraph [ref=f7e20]: Workspace
+          - generic [ref=f7e21]:
+            - link "Dashboard" [ref=f7e22] [cursor=pointer]:
+              - /url: /dashboard/
+            - link "Students 2" [ref=f7e26] [cursor=pointer]:
+              - /url: /students/
+              - generic [ref=f7e29]: Students
+              - generic [ref=f7e30]: "2"
+            - link "Courses" [ref=f7e31] [cursor=pointer]:
+              - /url: /courses/
+            - link "Enrollments" [ref=f7e35] [cursor=pointer]:
+              - /url: /enrollments/
+            - link "Results" [ref=f7e39] [cursor=pointer]:
+              - /url: /results/
+            - link "Transcripts" [ref=f7e43] [cursor=pointer]:
+              - /url: /transcripts/
+            - link "Reports" [ref=f7e47] [cursor=pointer]:
+              - /url: /reports/
+        - generic [ref=f7e51]:
+          - paragraph [ref=f7e52]: Administration
+          - generic [ref=f7e53]:
+            - link "Academic structure" [ref=f7e54] [cursor=pointer]:
+              - /url: /academics/
+            - link "User accounts" [ref=f7e58] [cursor=pointer]:
+              - /url: /accounts/users/
+            - link "Audit trail" [ref=f7e62] [cursor=pointer]:
+              - /url: /audit/
+            - link "Settings" [ref=f7e66] [cursor=pointer]:
+              - /url: /settings/
+      - generic [ref=f7e71]:
+        - generic [ref=f7e72]: AB
+        - generic [ref=f7e73]:
+          - paragraph [ref=f7e74]: Amina Bello
+          - paragraph [ref=f7e75]: Super Administrator
+        - button "Sign out" [ref=f7e77] [cursor=pointer]
+  - generic [ref=f7e80]:
+    - banner [ref=f7e81]:
+      - generic [ref=f7e82]:
+        - generic [ref=f7e83]:
+          - paragraph [ref=f7e84]: Academic records
+          - paragraph [ref=f7e85]: Settings
+        - generic [ref=f7e87]:
+          - searchbox "Search students, courses, transcripts…" [ref=f7e88]
+          - generic: ⌘K
+        - generic [ref=f7e93]:
+          - generic [ref=f7e94]: Thu, 03 Dec 2026
+          - link "Notifications" [ref=f7e97] [cursor=pointer]:
+            - /url: /transcripts/?status=pending
+          - link "New student" [ref=f7e100] [cursor=pointer]:
+            - /url: /students/new/
+          - button "AB Amina Bello Super Administrator" [ref=f7e104] [cursor=pointer]:
+            - generic [ref=f7e105]: AB
+            - generic [ref=f7e106]:
+              - generic [ref=f7e107]: Amina Bello
+              - generic [ref=f7e108]: Super Administrator
+    - main [ref=f7e111]:
+      - generic [ref=f7e112]:
+        - generic [ref=f7e113]:
+          - paragraph [ref=f7e114]: Administration
+          - heading "System settings" [level=1] [ref=f7e115]
+          - paragraph [ref=f7e116]: Institution identity, transcript branding, the grading scale and system-wide configuration.
+        - generic [ref=f7e117]: Administrator only
+      - generic [ref=f7e120]:
+        - generic [ref=f7e121]:
+          - generic [ref=f7e122]:
+            - generic [ref=f7e127]:
+              - heading "Institution profile" [level=2] [ref=f7e128]
+              - paragraph [ref=f7e129]: Appears on the portal, login screen and every transcript.
+            - generic [ref=f7e130]:
+              - generic [ref=f7e131]:
+                - generic [ref=f7e132]:
+                  - generic [ref=f7e133]: Institution name *
+                  - textbox [ref=f7e134]: Student Transcript System
+                - generic [ref=f7e135]:
+                  - generic [ref=f7e136]: Address
+                  - textbox [ref=f7e137]
+                - generic [ref=f7e138]:
+                  - generic [ref=f7e139]: Phone
+                  - textbox [ref=f7e140]
+                - generic [ref=f7e141]:
+                  - generic [ref=f7e142]: Email
+                  - textbox [ref=f7e143]
+                - generic [ref=f7e144]:
+                  - generic [ref=f7e145]: Website
+                  - textbox [ref=f7e146]
+                - generic [ref=f7e147]:
+                  - generic [ref=f7e148]: Established year
+                  - spinbutton [ref=f7e149]
+                - generic [ref=f7e150]:
+                  - generic [ref=f7e151]: Institution logo
+                  - generic [ref=f7e152]:
+                    - generic [ref=f7e153]: ST
+                    - button "Choose File" [ref=f7e155]
+              - button "Save institution" [ref=f7e157] [cursor=pointer]
+          - generic [ref=f7e160]:
+            - generic [ref=f7e165]:
+              - heading "Transcript branding" [level=2] [ref=f7e166]
+              - paragraph [ref=f7e167]: Colours and typography used when generating PDF transcripts.
+            - generic [ref=f7e168]:
+              - generic [ref=f7e169]:
+                - generic [ref=f7e170]:
+                  - generic [ref=f7e171]: Primary colour
+                  - textbox [ref=f7e173]: "#2c3e50"
+                - generic [ref=f7e174]:
+                  - generic [ref=f7e175]: Secondary colour
+                  - textbox [ref=f7e177]: "#34495e"
+                - generic [ref=f7e178]:
+                  - generic [ref=f7e179]: Accent colour
+                  - textbox [ref=f7e181]: "#3498db"
+                - generic [ref=f7e182]:
+                  - generic [ref=f7e183]: Font family
+                  - textbox [ref=f7e184]: Roboto
+              - button "Save branding" [ref=f7e186] [cursor=pointer]
+          - generic [ref=f7e189]:
+            - generic [ref=f7e194]:
+              - heading "Grading scale" [level=2] [ref=f7e195]
+              - paragraph [ref=f7e196]: Grade bands and grade points used to compute GPA and CGPA.
+            - table [ref=f7e198]:
+              - rowgroup [ref=f7e199]:
+                - row [ref=f7e200]:
+                  - columnheader "Grade" [ref=f7e201]
+                  - columnheader "Score range" [ref=f7e202]
+                  - columnheader "Grade point" [ref=f7e203]
+                  - columnheader "Remark" [ref=f7e204]
+              - rowgroup [ref=f7e205]:
+                - row [ref=f7e206]:
+                  - cell "A" [ref=f7e207]
+                  - cell "70–100" [ref=f7e209]
+                  - cell "5.00" [ref=f7e210]
+                  - cell "Excellent" [ref=f7e211]
+                - row [ref=f7e212]:
+                  - cell "B" [ref=f7e213]
+                  - cell "60–69" [ref=f7e215]
+                  - cell "4.00" [ref=f7e216]
+                  - cell "Very Good" [ref=f7e217]
+                - row [ref=f7e218]:
+                  - cell "C" [ref=f7e219]
+                  - cell "50–59" [ref=f7e221]
+                  - cell "3.00" [ref=f7e222]
+                  - cell "Good" [ref=f7e223]
+                - row [ref=f7e224]:
+                  - cell "F" [ref=f7e225]
+                  - cell "0–39" [ref=f7e227]
+                  - cell "0.00" [ref=f7e228]
+                  - cell "Fail" [ref=f7e229]
+        - generic [ref=f7e230]:
+          - generic [ref=f7e231]:
+            - generic [ref=f7e236]:
+              - heading "System settings" [level=2] [ref=f7e237]
+              - paragraph [ref=f7e238]: Key–value configuration.
+            - generic [ref=f7e240]:
+              - paragraph [ref=f7e241]: No system settings
+              - paragraph [ref=f7e242]: Add key–value settings via the admin to see them here.
+          - generic [ref=f7e243]:
+            - heading "Workspace" [level=2] [ref=f7e244]
+            - generic [ref=f7e245]:
+              - generic [ref=f7e246]:
+                - term [ref=f7e247]: Institution
+                - definition [ref=f7e248]: Student Transcript System
+              - generic [ref=f7e249]:
+                - term [ref=f7e250]: Established
+                - definition [ref=f7e251]: —
+              - generic [ref=f7e252]:
+                - term [ref=f7e253]: Logo
+                - definition [ref=f7e254]: Not set
+              - generic [ref=f7e255]:
+                - term [ref=f7e256]: Grade bands
+                - definition [ref=f7e257]: "4"
+            - link "Manage user accounts" [ref=f7e258] [cursor=pointer]:
+              - /url: /accounts/users/

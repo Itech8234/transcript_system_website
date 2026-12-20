@@ -1,0 +1,272 @@
+{% extends "base.html" %}
+{% load ui_extras %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+  <div>
+    <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-600">Overview</p>
+    <h1 class="mt-2 font-display text-4xl leading-tight text-ink-900 sm:text-[42px]">
+      Good to see you, {{ request.user.first_name|default:"Registrar" }}.
+    </h1>
+    <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
+      Here is the state of academic records for {{ institution.name|default:"your institution" }} — {{ today|date:"l, j F Y" }}.
+    </p>
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    <a href="{% url 'reports:index' %}" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 shadow-sm transition hover:border-slate-300 hover:text-ink-900">
+      <svg class="h-4 w-4"><use href="#i-download"/></svg> Export report
+    </a>
+    {% if is_admin_user or is_manager_user %}
+      <a href="{% url 'students:create' %}" class="inline-flex items-center gap-2 rounded-xl bg-ink-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-ink-800">
+        <svg class="h-4 w-4"><use href="#i-plus"/></svg> New student
+      </a>
+    {% else %}
+      <a href="{% url 'results:create' %}" class="inline-flex items-center gap-2 rounded-xl bg-ink-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-ink-800">
+        <svg class="h-4 w-4"><use href="#i-plus"/></svg> Enter result
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  {% for stat in stats %}
+    <a href="{{ stat.href }}" class="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card transition duration-200 hover:-translate-y-0.5 hover:shadow-lift">
+      <div class="flex items-start justify-between">
+        <span class="grid h-11 w-11 place-items-center rounded-xl
+          {% if stat.tone == 'brand' %}bg-brand-50 text-brand-600
+          {% elif stat.tone == 'sky' %}bg-sky-50 text-sky-600
+          {% elif stat.tone == 'amber' %}bg-amber-50 text-amber-600
+          {% else %}bg-emerald-50 text-emerald-600{% endif %}">
+          <svg class="h-5 w-5"><use href="#i-{{ stat.icon }}"/></svg>
+        </span>
+        <span class="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2 py-1 text-[10px] font-semibold text-slate-400">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> Live
+        </span>
+      </div>
+      <p class="mt-5 font-display text-4xl leading-none text-ink-900">{{ stat.value }}</p>
+      <p class="mt-1.5 text-sm font-medium text-slate-600">{{ stat.label }}</p>
+      <p class="mt-0.5 text-xs text-slate-400">{{ stat.sub }}</p>
+      <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-200 opacity-0 transition group-hover:opacity-100">
+        <svg class="h-5 w-5"><use href="#i-arrow-right"/></svg>
+      </span>
+    </a>
+  {% endfor %}
+</div>
+
+<div class="mt-5 grid gap-5 xl:grid-cols-3">
+  <!-- Left column -->
+  <div class="min-w-0 space-y-5 xl:col-span-2">
+    <!-- Enrollment activity -->
+    <section class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-card">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 class="font-display text-2xl text-ink-900">Enrollment activity</h2>
+          <p class="mt-0.5 text-xs text-slate-400">New student profiles over the last six months</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
+          <svg class="h-3.5 w-3.5"><use href="#i-trending"/></svg> Rolling 6 months
+        </span>
+      </div>
+      <div class="mt-8 flex h-44 items-end gap-3 sm:gap-5">
+        {% for row in monthly %}
+          <div class="group flex flex-1 flex-col items-center gap-2">
+            <div class="relative flex w-full flex-1 items-end">
+              <div class="w-full rounded-t-lg bg-gradient-to-t from-brand-600 to-brand-400 opacity-80 transition group-hover:opacity-100"
+                   style="height: {{ row.count|percentage:month_max }}%; min-height: 6px;"></div>
+              <span class="absolute -top-6 left-1/2 -translate-x-1/2 rounded-md bg-ink-900 px-1.5 py-0.5 text-[10px] font-semibold text-white opacity-0 transition group-hover:opacity-100">{{ row.count }}</span>
+            </div>
+            <span class="text-[10px] font-medium uppercase tracking-wide text-slate-400">{{ row.label }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Transcript pipeline -->
+    <section class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-card">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 class="font-display text-2xl text-ink-900">Transcript pipeline</h2>
+          <p class="mt-0.5 text-xs text-slate-400">{{ total_requests }} requests · {{ completion_rate }}% completed</p>
+        </div>
+        <a href="{% url 'transcripts:list' %}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-700 transition hover:text-brand-800">
+          Open queue <svg class="h-3.5 w-3.5"><use href="#i-arrow-right"/></svg>
+        </a>
+      </div>
+      <div class="mt-5 space-y-3.5">
+        {% for row in pipeline %}
+          <div>
+            <div class="mb-1.5 flex items-center justify-between text-xs">
+              <span class="font-medium text-slate-600">{{ row.label }}</span>
+              <span class="font-semibold text-slate-400">{{ row.count }} · {{ row.pct }}%</span>
+            </div>
+            <div class="meter">
+              <span class="{% if row.key == 'completed' %}bg-emerald-500{% elif row.key == 'rejected' %}bg-rose-400{% elif row.key == 'pending' %}bg-amber-400{% elif row.key == 'under_review' %}bg-sky-400{% else %}bg-brand-500{% endif %}" style="width: {{ row.pct }}%"></span>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Recent requests -->
+    <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
+      <div class="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+        <div>
+          <h2 class="font-display text-2xl text-ink-900">Recent requests</h2>
+          <p class="text-xs text-slate-400">Latest transcript activity across the institution</p>
+        </div>
+        <a href="{% url 'transcripts:list' %}" class="text-xs font-semibold text-brand-700 hover:text-brand-800">View all</a>
+      </div>
+      {% if recent_requests %}
+        <div class="overflow-x-auto">
+          <table class="table-shell">
+            <thead><tr><th>Student</th><th>Purpose</th><th>Status</th><th>Requested</th><th></th></tr></thead>
+            <tbody>
+              {% for item in recent_requests %}
+                <tr>
+                  <td>
+                    <div class="flex items-center gap-2.5">
+                      <span class="grid h-8 w-8 place-items-center rounded-lg bg-slate-100 text-[10px] font-bold text-slate-500">{{ item.student|initials }}</span>
+                      <div class="min-w-0">
+                        <p class="truncate text-sm font-semibold text-ink-900">{{ item.student.get_full_name }}</p>
+                        <p class="truncate text-[11px] text-slate-400">{{ item.student.matriculation_number|default:item.student.email }}</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="text-xs text-slate-500">{{ item.get_purpose_display }}</span></td>
+                  <td><span class="inline-flex rounded-full px-2.5 py-1 text-[10px] font-semibold ring-1 ring-inset {{ item.status|badge }}">{{ item.get_status_display }}</span></td>
+                  <td><span class="text-xs text-slate-400">{{ item.request_date|date:"d M Y" }}</span></td>
+                  <td class="text-right"><a href="{% url 'transcripts:detail' item.pk %}" class="text-slate-300 transition hover:text-brand-600"><svg class="ml-auto h-4 w-4"><use href="#i-arrow-right"/></svg></a></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="px-6 py-10 text-center text-sm text-slate-400">No transcript requests yet.</div>
+      {% endif %}
+    </section>
+  </div>
+
+  <!-- Right column -->
+  <div class="min-w-0 space-y-5">
+    <!-- Quick actions -->
+    <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+      <h2 class="font-display text-xl text-ink-900">Quick actions</h2>
+      <div class="mt-4 grid grid-cols-2 gap-2.5">
+        <a href="{% url 'students:create' %}" class="group rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 transition hover:border-brand-200 hover:bg-brand-50/50">
+          <span class="grid h-9 w-9 place-items-center rounded-lg bg-white text-brand-600 shadow-sm"><svg class="h-[18px] w-[18px]"><use href="#i-user"/></svg></span>
+          <p class="mt-2.5 text-xs font-semibold text-slate-700">Add student</p>
+        </a>
+        <a href="{% url 'results:create' %}" class="group rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 transition hover:border-brand-200 hover:bg-brand-50/50">
+          <span class="grid h-9 w-9 place-items-center rounded-lg bg-white text-emerald-600 shadow-sm"><svg class="h-[18px] w-[18px]"><use href="#i-chart"/></svg></span>
+          <p class="mt-2.5 text-xs font-semibold text-slate-700">Enter result</p>
+        </a>
+        <a href="{% url 'courses:create' %}" class="group rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 transition hover:border-brand-200 hover:bg-brand-50/50">
+          <span class="grid h-9 w-9 place-items-center rounded-lg bg-white text-sky-600 shadow-sm"><svg class="h-[18px] w-[18px]"><use href="#i-book"/></svg></span>
+          <p class="mt-2.5 text-xs font-semibold text-slate-700">New course</p>
+        </a>
+        <a href="{% url 'transcripts:list' %}" class="group rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 transition hover:border-brand-200 hover:bg-brand-50/50">
+          <span class="grid h-9 w-9 place-items-center rounded-lg bg-white text-amber-600 shadow-sm"><svg class="h-[18px] w-[18px]"><use href="#i-document"/></svg></span>
+          <p class="mt-2.5 text-xs font-semibold text-slate-700">Transcripts</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Students by level -->
+    <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display text-xl text-ink-900">Students by level</h2>
+        <a href="{% url 'students:list' %}" class="text-[11px] font-semibold text-brand-700">All</a>
+      </div>
+      <div class="mt-4 space-y-3">
+        {% for row in levels %}
+          <div>
+            <div class="mb-1 flex items-center justify-between text-xs">
+              <span class="font-medium text-slate-600">{{ row.label }}</span>
+              <span class="font-semibold text-slate-400">{{ row.count }}</span>
+            </div>
+            <div class="meter"><span class="bg-brand-500" style="width: {{ row.pct }}%"></span></div>
+          </div>
+        {% empty %}
+          <p class="text-sm text-slate-400">No level assignments yet.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Recent activity -->
+    <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display text-xl text-ink-900">Recent activity</h2>
+        {% if is_admin_user %}<a href="{% url 'audit:list' %}" class="text-[11px] font-semibold text-brand-700">Audit</a>{% endif %}
+      </div>
+      <div class="mt-4 space-y-4">
+        {% for log in recent_activity %}
+          <div class="flex gap-3">
+            <div class="relative flex flex-col items-center">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full {% if 'transcript' in log.action %}bg-amber-400{% elif 'result' in log.action %}bg-emerald-400{% elif 'login' in log.action %}bg-sky-400{% else %}bg-brand-400{% endif %}"></span>
+              {% if not forloop.last %}<span class="mt-1 w-px flex-1 bg-slate-100"></span>{% endif %}
+            </div>
+            <div class="min-w-0 pb-1">
+              <p class="text-xs font-medium leading-5 text-slate-700">{{ log.get_action_display }}</p>
+              <p class="truncate text-[11px] text-slate-400">{{ log.user.get_full_name|default:"System" }} · {{ log.timestamp|timesince }} ago</p>
+            </div>
+          </div>
+        {% empty %}
+          <p class="text-sm text-slate-400">No recorded activity yet.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- New students -->
+    <section class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display text-xl text-ink-900">New students</h2>
+        <a href="{% url 'students:list' %}" class="text-[11px] font-semibold text-brand-700">All</a>
+      </div>
+      <div class="mt-4 space-y-2">
+        {% for student in recent_students %}
+          <a href="{% url 'students:detail' student.pk %}" class="flex items-center gap-2.5 rounded-xl px-1.5 py-1.5 transition hover:bg-slate-50">
+            <span class="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-slate-100 to-slate-200 text-[10px] font-bold text-slate-500">{{ student.user|initials }}</span>
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-xs font-semibold text-ink-900">{{ student.user.get_full_name }}</p>
+              <p class="truncate text-[10px] text-slate-400">{{ student.matriculation_number|default:"No matric number" }}</p>
+            </div>
+            <svg class="h-3.5 w-3.5 text-slate-300"><use href="#i-arrow-right"/></svg>
+          </a>
+        {% empty %}
+          <p class="text-sm text-slate-400">No students yet.</p>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Awaiting results -->
+<section class="mt-5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
+  <div class="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+    <div>
+      <h2 class="font-display text-2xl text-ink-900">Results in workflow</h2>
+      <p class="text-xs text-slate-400">Submitted, verified or approved results that still need attention</p>
+    </div>
+    <a href="{% url 'results:list' %}" class="text-xs font-semibold text-brand-700 hover:text-brand-800">Open results</a>
+  </div>
+  {% if awaiting_results %}
+    <div class="grid gap-px bg-slate-100 sm:grid-cols-2 xl:grid-cols-3">
+      {% for result in awaiting_results %}
+        <a href="{% url 'results:detail' result.pk %}" class="flex items-center gap-3 bg-white p-4 transition hover:bg-slate-50">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-slate-50 text-[10px] font-bold text-slate-500">{{ result.course.course_code|slice:":4" }}</span>
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-sm font-semibold text-ink-900">{{ result.course.course_code }} · {{ result.course.course_title }}</p>
+            <p class="truncate text-[11px] text-slate-400">{{ result.academic_session.name }} · {{ result.semester.name }}</p>
+          </div>
+          <span class="inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ring-1 ring-inset {{ result.result_status|badge }}">{{ result.get_result_status_display }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="px-6 py-10 text-center text-sm text-slate-400">Nothing is waiting in the results workflow. 🎉</div>
+  {% endif %}
+</section>
+{% endblock %}
